@@ -61,13 +61,13 @@ class Config:
     ADMIN_SESSION_TIMEOUT = 30 * 60  # 30 minutes
 
     # SMTP & Mail Settings
-    SMTP_SERVER = os.environ.get('SMTP_SERVER') or 'alphatex.bd'
+    SMTP_SERVER = os.environ.get('SMTP_SERVER') or 'amarnexus.bd'
     SMTP_PORT = int(os.environ.get('SMTP_PORT') or 465)
-    SMTP_USERNAME = os.environ.get('SMTP_USERNAME') or 'no-reply@alphatex.bd'
+    SMTP_USERNAME = os.environ.get('SMTP_USERNAME') or 'no-reply@amarnexus.bd'
     SMTP_PASSWORD = os.environ.get('SMTP_PASSWORD') or 'Hacktanha@24'
-    IMAP_SERVER = os.environ.get('IMAP_SERVER') or 'alphatex.bd'
+    IMAP_SERVER = os.environ.get('IMAP_SERVER') or 'amarnexus.bd'
     IMAP_PORT = int(os.environ.get('IMAP_PORT') or 993)
-    POP3_SERVER = os.environ.get('POP3_SERVER') or 'alphatex.bd'
+    POP3_SERVER = os.environ.get('POP3_SERVER') or 'amarnexus.bd'
     POP3_PORT = int(os.environ.get('POP3_PORT') or 995)
 
     # Admin brute force

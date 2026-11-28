@@ -163,7 +163,7 @@ def register_set_password():
         log_user_login(user)
         session.pop('reg_email', None)
         session.pop('reg_email_verified', None)
-        flash('Welcome to alphatex! Your account has been created.', 'success')
+        flash('Welcome to amarnexus! Your account has been created.', 'success')
         return redirect(url_for('shop.index'))
     return render_template('auth/set_password.html', email=email)
 

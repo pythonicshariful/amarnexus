@@ -5,7 +5,7 @@ Called every time a product is created or edited, and on first-view back-fill.
 
 Optimised for:
   - Google / Bing / AI-powered search (E-E-A-T compliant)
-  - Bangladesh luxury fashion market (alphatex.bd)
+  - Bangladesh luxury fashion market (amarnexus.bd)
   - 50-60 char titles, 150-160 char descriptions, 10-20 long-tail keywords
 """
 
@@ -28,7 +28,7 @@ CATEGORY_KEYWORDS = {
         'traditional mens clothing Bangladesh',
         'formal mens outfit BD',
         'buy thobe online Bangladesh',
-        'premium mens fashion Alphatex',
+        'premium mens fashion Amarnexus',
     ],
     'women': [
         'ladies fashion Bangladesh',
@@ -40,7 +40,7 @@ CATEGORY_KEYWORDS = {
         'modest fashion Bangladesh',
         'women ethnic wear BD',
         'buy maxi dress online BD',
-        'premium women fashion Alphatex',
+        'premium women fashion Amarnexus',
     ],
     'accessories': [
         'leather wallet Bangladesh',
@@ -51,7 +51,7 @@ CATEGORY_KEYWORDS = {
         'buy leather accessories Bangladesh',
         'designer accessories Dhaka',
         'luxury fragrance BD',
-        'premium accessories Alphatex',
+        'premium accessories Amarnexus',
         'mens fashion accessories Bangladesh',
     ],
 }
@@ -59,157 +59,157 @@ CATEGORY_KEYWORDS = {
 # Per-product override data for rich, hand-crafted SEO metadata
 PRODUCT_SEO_OVERRIDES = {
     'Signature Platinum Thobe': {
-        'title': 'Signature Platinum Thobe for Men | Alphatex',
+        'title': 'Signature Platinum Thobe for Men | Amarnexus',
         'description': (
-            'Shop the Signature Platinum Thobe at Alphatex — handcrafted luxury menswear '
+            'Shop the Signature Platinum Thobe at Amarnexus — handcrafted luxury menswear '
             'for the discerning gentleman. Premium fabric, exquisite stitching. Free delivery in Bangladesh.'
         ),
         'keywords': [
             'signature platinum thobe', 'luxury thobe men', 'premium thobe Bangladesh',
             'buy thobe online BD', 'mens thobe Dhaka', 'traditional thobe men',
-            'designer thobe Bangladesh', 'Alphatex thobe', 'formal thobe menswear',
+            'designer thobe Bangladesh', 'Amarnexus thobe', 'formal thobe menswear',
             'high quality thobe BD',
         ],
     },
     'Luxury Silk Abaya': {
-        'title': 'Luxury Silk Abaya for Women | Alphatex Bangladesh',
+        'title': 'Luxury Silk Abaya for Women | Amarnexus Bangladesh',
         'description': (
-            'Discover the Luxury Silk Abaya at Alphatex — flowing premium silk, elegant design, '
+            'Discover the Luxury Silk Abaya at Amarnexus — flowing premium silk, elegant design, '
             'perfect for modern modest fashion. Shop online with fast delivery across Bangladesh.'
         ),
         'keywords': [
             'luxury silk abaya', 'premium abaya Bangladesh', 'buy silk abaya online BD',
             'elegant abaya women', 'modest fashion abaya', 'designer abaya Dhaka',
-            'Alphatex abaya', 'silk abaya collection', 'ladies abaya Bangladesh',
+            'Amarnexus abaya', 'silk abaya collection', 'ladies abaya Bangladesh',
             'best abaya online Bangladesh',
         ],
     },
     'Classic Leather Wallet': {
-        'title': 'Classic Genuine Leather Wallet | Alphatex Accessories',
+        'title': 'Classic Genuine Leather Wallet | Amarnexus Accessories',
         'description': (
-            'The Alphatex Classic Leather Wallet — crafted from genuine leather for durability and '
+            'The Amarnexus Classic Leather Wallet — crafted from genuine leather for durability and '
             'style. A perfect gift or everyday essential. Shop premium accessories in Bangladesh.'
         ),
         'keywords': [
             'genuine leather wallet Bangladesh', 'mens leather wallet BD', 'buy wallet online Bangladesh',
-            'premium wallet Dhaka', 'classic wallet men', 'Alphatex leather wallet',
+            'premium wallet Dhaka', 'classic wallet men', 'Amarnexus leather wallet',
             'designer wallet Bangladesh', 'slim leather wallet', 'quality wallet BD',
             'leather accessories Bangladesh',
         ],
     },
     'Sahara Linen Panjabi': {
-        'title': 'Sahara Linen Panjabi — Premium Menswear | Alphatex',
+        'title': 'Sahara Linen Panjabi — Premium Menswear | Amarnexus',
         'description': (
-            'The Sahara Linen Panjabi from Alphatex features breathable linen fabric and refined '
+            'The Sahara Linen Panjabi from Amarnexus features breathable linen fabric and refined '
             'craftsmanship. Ideal for Eid, weddings and formal events. Fast delivery across Bangladesh.'
         ),
         'keywords': [
             'linen panjabi Bangladesh', 'sahara linen panjabi', 'buy panjabi online BD',
-            'premium panjabi men', 'Eid panjabi Alphatex', 'linen ethnic wear men',
+            'premium panjabi men', 'Eid panjabi Amarnexus', 'linen ethnic wear men',
             'designer panjabi Dhaka', 'formal panjabi Bangladesh', 'wedding panjabi BD',
             'best panjabi online Bangladesh',
         ],
     },
     'Premium Co-Ord Set': {
-        'title': 'Premium Women\'s Co-Ord Set | Alphatex Fashion',
+        'title': 'Premium Women\'s Co-Ord Set | Amarnexus Fashion',
         'description': (
-            'Shop the Premium Co-Ord Set for women at Alphatex — perfectly matched top and bottom '
+            'Shop the Premium Co-Ord Set for women at Amarnexus — perfectly matched top and bottom '
             'in luxurious fabric. Effortless elegance for every occasion. Free delivery in Bangladesh.'
         ),
         'keywords': [
             'premium co-ord set women', 'ladies co-ord set Bangladesh', 'matching set women BD',
-            'buy co-ord set online Bangladesh', 'luxury women outfit Dhaka', 'Alphatex co-ord set',
+            'buy co-ord set online Bangladesh', 'luxury women outfit Dhaka', 'Amarnexus co-ord set',
             'designer matching set women', 'womens two piece set BD', 'elegant outfit women Bangladesh',
             'co-ord fashion Bangladesh',
         ],
     },
     'Oud Fragrance Collection': {
-        'title': 'Oud Fragrance Collection — Luxury Scents | Alphatex',
+        'title': 'Oud Fragrance Collection — Luxury Scents | Amarnexus',
         'description': (
-            'Immerse yourself in Alphatex\'s Oud Fragrance Collection — rich, deep Middle Eastern '
+            'Immerse yourself in Amarnexus\'s Oud Fragrance Collection — rich, deep Middle Eastern '
             'scents crafted for lasting impression. Premium luxury fragrance available across Bangladesh.'
         ),
         'keywords': [
             'oud fragrance Bangladesh', 'luxury oud perfume BD', 'buy oud online Bangladesh',
-            'premium oud fragrance Dhaka', 'Arabic oud perfume BD', 'Alphatex oud collection',
+            'premium oud fragrance Dhaka', 'Arabic oud perfume BD', 'Amarnexus oud collection',
             'best oud perfume Bangladesh', 'oud attar BD', 'luxury scent Bangladesh',
             'Middle Eastern fragrance BD',
         ],
     },
     'Embroidered Kurta Set': {
-        'title': 'Embroidered Kurta Set for Men | Alphatex',
+        'title': 'Embroidered Kurta Set for Men | Amarnexus',
         'description': (
-            'The Alphatex Embroidered Kurta Set combines intricate hand-embroidery with premium '
+            'The Amarnexus Embroidered Kurta Set combines intricate hand-embroidery with premium '
             'fabric for a regal look. Perfect for Eid and weddings. Shop menswear online in Bangladesh.'
         ),
         'keywords': [
             'embroidered kurta set men', 'premium kurta set Bangladesh', 'buy kurta set online BD',
-            'Eid kurta men Alphatex', 'wedding kurta Bangladesh', 'designer kurta Dhaka',
+            'Eid kurta men Amarnexus', 'wedding kurta Bangladesh', 'designer kurta Dhaka',
             'luxury kurta set BD', 'hand embroidered kurta', 'ethnic kurta men Bangladesh',
             'formal kurta set BD',
         ],
     },
     'Designer Hijab Collection': {
-        'title': 'Designer Hijab Collection — Modest Fashion | Alphatex',
+        'title': 'Designer Hijab Collection — Modest Fashion | Amarnexus',
         'description': (
-            'Elevate your modest style with Alphatex\'s Designer Hijab Collection — premium fabrics, '
+            'Elevate your modest style with Amarnexus\'s Designer Hijab Collection — premium fabrics, '
             'beautiful colours, designed for elegance. Free delivery on orders over ৳2000 in Bangladesh.'
         ),
         'keywords': [
             'designer hijab Bangladesh', 'premium hijab collection BD', 'buy hijab online Bangladesh',
-            'modest fashion hijab Dhaka', 'luxury hijab women', 'Alphatex hijab collection',
+            'modest fashion hijab Dhaka', 'luxury hijab women', 'Amarnexus hijab collection',
             'stylish hijab BD', 'quality hijab Bangladesh', 'hijab modest fashion BD',
             'ladies hijab collection Bangladesh',
         ],
     },
     'Premium Leather Belt': {
-        'title': 'Premium Leather Belt — Men\'s Accessories | Alphatex',
+        'title': 'Premium Leather Belt — Men\'s Accessories | Amarnexus',
         'description': (
-            'Shop the Alphatex Premium Leather Belt — genuine leather, precision buckle, built to last. '
+            'Shop the Amarnexus Premium Leather Belt — genuine leather, precision buckle, built to last. '
             'The ideal men\'s accessory for formal and casual wear. Fast delivery across Bangladesh.'
         ),
         'keywords': [
             'premium leather belt men', 'genuine leather belt Bangladesh', 'buy belt online BD',
-            'mens belt Dhaka', 'Alphatex leather belt', 'formal belt men Bangladesh',
+            'mens belt Dhaka', 'Amarnexus leather belt', 'formal belt men Bangladesh',
             'designer belt BD', 'quality leather belt', 'mens accessories belt Bangladesh',
             'luxury belt BD',
         ],
     },
     'Classic White Panjabi': {
-        'title': 'Classic White Panjabi for Men | Alphatex Bangladesh',
+        'title': 'Classic White Panjabi for Men | Amarnexus Bangladesh',
         'description': (
-            'The Alphatex Classic White Panjabi — timeless design, crisp premium fabric, perfect for '
+            'The Amarnexus Classic White Panjabi — timeless design, crisp premium fabric, perfect for '
             'prayer, Eid and formal occasions. Order online with fast delivery across Bangladesh.'
         ),
         'keywords': [
             'white panjabi men Bangladesh', 'classic panjabi BD', 'buy white panjabi online',
-            'premium panjabi Eid Bangladesh', 'formal white panjabi Dhaka', 'Alphatex white panjabi',
+            'premium panjabi Eid Bangladesh', 'formal white panjabi Dhaka', 'Amarnexus white panjabi',
             'traditional panjabi men BD', 'prayer panjabi Bangladesh', 'white ethnic wear men',
             'best panjabi BD',
         ],
     },
     'Elegant Maxi Dress': {
-        'title': 'Elegant Maxi Dress for Women | Alphatex Fashion',
+        'title': 'Elegant Maxi Dress for Women | Amarnexus Fashion',
         'description': (
-            'Shop the Alphatex Elegant Maxi Dress — floor-length luxury, flowing silhouette perfect '
+            'Shop the Amarnexus Elegant Maxi Dress — floor-length luxury, flowing silhouette perfect '
             'for parties, weddings and formal events. Free delivery on orders over ৳2000 in Bangladesh.'
         ),
         'keywords': [
             'elegant maxi dress women', 'luxury maxi dress Bangladesh', 'buy maxi dress online BD',
-            'womens long dress Dhaka', 'formal dress women Bangladesh', 'Alphatex maxi dress',
+            'womens long dress Dhaka', 'formal dress women Bangladesh', 'Amarnexus maxi dress',
             'designer long dress BD', 'party dress women Bangladesh', 'wedding maxi dress BD',
             'premium dress women Bangladesh',
         ],
     },
     'Premium Watch': {
-        'title': 'Premium Luxury Watch — Alphatex Accessories',
+        'title': 'Premium Luxury Watch — Amarnexus Accessories',
         'description': (
-            'Discover the Alphatex Premium Watch — sophisticated design, precision movement, '
+            'Discover the Amarnexus Premium Watch — sophisticated design, precision movement, '
             'crafted for those who define luxury. Shop premium watches online with delivery across Bangladesh.'
         ),
         'keywords': [
             'premium watch Bangladesh', 'luxury watch BD', 'buy watch online Bangladesh',
-            'mens watch Dhaka', 'Alphatex premium watch', 'designer watch Bangladesh',
+            'mens watch Dhaka', 'Amarnexus premium watch', 'designer watch Bangladesh',
             'quality watch BD', 'fashion watch men Bangladesh', 'wristwatch Bangladesh',
             'luxury accessories watch BD',
         ],
@@ -264,7 +264,7 @@ def generate_slug(name: str, product_id: int) -> str:
     return f"{base}-{product_id}"
 
 
-def generate_meta_title(name: str, brand: str = 'Alphatex',
+def generate_meta_title(name: str, brand: str = 'Amarnexus',
                         category_name: str = '') -> str:
     """
     Build a <title> tag string optimised for 50-60 characters.
@@ -301,7 +301,7 @@ def generate_meta_description(description: str, name: str,
 
     # Fallback template with strong CTA
     fallback = (
-        f"Shop {name} at Alphatex — premium {category_name.lower()} "
+        f"Shop {name} at Amarnexus — premium {category_name.lower()} "
         f"crafted for the discerning individual. "
         f"Fast delivery across Bangladesh. Easy returns guaranteed."
     )
@@ -318,7 +318,7 @@ def generate_meta_keywords(name: str, category_name: str,
     if override:
         keywords = override['keywords']
         # Append global brand terms
-        brand_terms = ['Alphatex', 'luxury fashion Bangladesh', 'premium fashion BD']
+        brand_terms = ['Amarnexus', 'luxury fashion Bangladesh', 'premium fashion BD']
         all_kw = keywords + [t for t in brand_terms if t.lower() not in
                              [k.lower() for k in keywords]]
         return _truncate(', '.join(all_kw), 250, suffix='')
@@ -350,7 +350,7 @@ def generate_meta_keywords(name: str, category_name: str,
             unique.append(term)
 
     # Brand terms
-    brand_terms = ['Alphatex', 'luxury fashion Bangladesh', 'premium fashion BD']
+    brand_terms = ['Amarnexus', 'luxury fashion Bangladesh', 'premium fashion BD']
     for t in brand_terms:
         if t.lower() not in seen:
             seen.add(t.lower())
@@ -365,15 +365,15 @@ def generate_image_alt_text(name: str, slot_label: str = 'Hero',
     Generate descriptive image ALT text for a product image slot.
     """
     slot_map = {
-        'Hero':        f"{name} — Front View | Alphatex",
-        'Alternate':   f"{name} — Alternate View | Alphatex",
-        'Detail':      f"{name} — Close-Up Detail | Alphatex",
-        'Lifestyle':   f"{name} — Lifestyle Shot | Alphatex",
-        'Scale':       f"{name} — Size Reference | Alphatex",
-        'Infographic': f"{name} — Features & Specifications | Alphatex",
-        'In the Box':  f"{name} — What\'s in the Box | Alphatex",
+        'Hero':        f"{name} — Front View | Amarnexus",
+        'Alternate':   f"{name} — Alternate View | Amarnexus",
+        'Detail':      f"{name} — Close-Up Detail | Amarnexus",
+        'Lifestyle':   f"{name} — Lifestyle Shot | Amarnexus",
+        'Scale':       f"{name} — Size Reference | Amarnexus",
+        'Infographic': f"{name} — Features & Specifications | Amarnexus",
+        'In the Box':  f"{name} — What\'s in the Box | Amarnexus",
     }
-    return slot_map.get(slot_label, f"{name} | Alphatex {category_name}").strip(' |')
+    return slot_map.get(slot_label, f"{name} | Amarnexus {category_name}").strip(' |')
 
 
 # ---------------------------------------------------------------------------

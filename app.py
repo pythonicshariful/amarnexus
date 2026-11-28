@@ -248,14 +248,14 @@ def seed_db():
 
     # Ensure default super admins exist
     default_admins = [
-        {'username': 'superadmin', 'email': 'alphatexsourcing5@gmail.com'},
+        {'username': 'superadmin', 'email': 'amarnexussourcing5@gmail.com'},
         {'username': 'shariful_admin', 'email': 'pythonicshariful@gmail.com'}
     ]
     
     # Update legacy test@gmail.com admin if present
     legacy_admin = AdminUser.query.filter_by(email='test@gmail.com').first()
     if legacy_admin:
-        legacy_admin.email = 'alphatexsourcing5@gmail.com'
+        legacy_admin.email = 'amarnexussourcing5@gmail.com'
         db.session.commit()
 
     for adm in default_admins:

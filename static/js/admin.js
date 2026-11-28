@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════
-   ALPHATEX — ADMIN JAVASCRIPT
+   AMARNEXUS — ADMIN JAVASCRIPT
    Omnibar, Sidebar collapse, Charts, Sort tables,
    Bulk actions, Toast notifications, Theme toggle,
    Modals, Session timer

@@ -1,5 +1,5 @@
 """
-bot_protection.py — Multi-layer bot protection middleware for alphatex.
+bot_protection.py — Multi-layer bot protection middleware for amarnexus.
 Plugged into Flask as a before_request hook in app.py.
 """
 import re

@@ -1,5 +1,5 @@
 {% extends "admin/base.html" %}
-{% block title %}Settings | alphatex Admin{% endblock %}
+{% block title %}Settings | amarnexus Admin{% endblock %}
 {% block breadcrumb %}<span>/</span> <span>System</span> <span>/</span> <span>Settings</span>{% endblock %}
 
 {% block content %}
@@ -30,11 +30,11 @@
             <div class="settings-panel active" data-panel="general">
                 <div class="form-group">
                     <label class="form-label">Site Name</label>
-                    <input type="text" name="site_name" class="form-control" value="{{ settings.get('site_name', 'alphatex') }}">
+                    <input type="text" name="site_name" class="form-control" value="{{ settings.get('site_name', 'amarnexus') }}">
                 </div>
                 <div class="form-group">
                     <label class="form-label">Support Email</label>
-                    <input type="email" name="support_email" class="form-control" value="{{ settings.get('support_email', 'alphatexsourcing5@gmail.com') }}">
+                    <input type="email" name="support_email" class="form-control" value="{{ settings.get('support_email', 'amarnexussourcing5@gmail.com') }}">
                 </div>
 
                 <div class="divider" style="margin:2rem 0 1rem;"></div>
@@ -194,7 +194,7 @@
 
                 <div class="form-group">
                     <label class="form-label">Outgoing SMTP Server Host *</label>
-                    <input type="text" name="smtp_server" class="form-control" value="{{ settings.get('smtp_server', 'alphatex.bd') }}" required placeholder="alphatex.bd">
+                    <input type="text" name="smtp_server" class="form-control" value="{{ settings.get('smtp_server', 'amarnexus.bd') }}" required placeholder="amarnexus.bd">
                 </div>
                 <div class="form-group">
                     <label class="form-label">SMTP Port (SSL/TLS) *</label>
@@ -202,7 +202,7 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label">SMTP Username / Sender Email *</label>
-                    <input type="text" name="smtp_username" class="form-control" value="{{ settings.get('smtp_username', 'no-reply@alphatex.bd') }}" required placeholder="no-reply@alphatex.bd">
+                    <input type="text" name="smtp_username" class="form-control" value="{{ settings.get('smtp_username', 'no-reply@amarnexus.bd') }}" required placeholder="no-reply@amarnexus.bd">
                 </div>
                 <div class="form-group">
                     <label class="form-label">SMTP Password *</label>
@@ -210,15 +210,15 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label">Sender Display Name</label>
-                    <input type="text" name="smtp_sender_name" class="form-control" value="{{ settings.get('smtp_sender_name', 'alphatex') }}" placeholder="alphatex">
+                    <input type="text" name="smtp_sender_name" class="form-control" value="{{ settings.get('smtp_sender_name', 'amarnexus') }}" placeholder="amarnexus">
                 </div>
 
                 <div style="background:var(--a-surface2); border:1px solid var(--a-border); padding:1rem 1.2rem; border-radius:8px; margin-top:1.5rem;">
                     <div style="font-weight:600; font-size:0.9rem; margin-bottom:0.5rem; color:var(--a-text);"><i class="fa-solid fa-server"></i> Mailbox Protocols & Server Endpoints</div>
                     <div style="font-size:0.85rem; color:var(--text-muted); line-height:1.6;">
-                        • <strong>Incoming IMAP Server:</strong> <code>alphatex.bd</code> (Port: <strong>993</strong>, SSL)<br>
-                        • <strong>Incoming POP3 Server:</strong> <code>alphatex.bd</code> (Port: <strong>995</strong>, SSL)<br>
-                        • <strong>Outgoing SMTP Server:</strong> <code>alphatex.bd</code> (Port: <strong>465</strong>, SSL)
+                        • <strong>Incoming IMAP Server:</strong> <code>amarnexus.bd</code> (Port: <strong>993</strong>, SSL)<br>
+                        • <strong>Incoming POP3 Server:</strong> <code>amarnexus.bd</code> (Port: <strong>995</strong>, SSL)<br>
+                        • <strong>Outgoing SMTP Server:</strong> <code>amarnexus.bd</code> (Port: <strong>465</strong>, SSL)
                     </div>
                 </div>
             </div>

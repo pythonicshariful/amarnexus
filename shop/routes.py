@@ -163,7 +163,7 @@ def product_detail(slug):
         "url": base_url + url_for('shop.product_detail', slug=product.slug),
         "brand": {
             "@type": "Brand",
-            "name": "Alphatex"
+            "name": "Amarnexus"
         },
         "category": product.category.name if product.category else '',
         "offers": {
@@ -174,7 +174,7 @@ def product_detail(slug):
             "url": base_url + url_for('shop.product_detail', slug=product.slug),
             "seller": {
                 "@type": "Organization",
-                "name": "Alphatex"
+                "name": "Amarnexus"
             }
         }
     }
@@ -614,7 +614,7 @@ def api_ai_chat():
         catalog_context = "No products found."
         
     system_instruction = (
-        "You are the AI assistant for Alphatex, a high-end clothing boutique. "
+        "You are the AI assistant for Amarnexus, a high-end clothing boutique. "
         "You have full, unrestricted access to the entire site and its database. "
         "You must ALWAYS answer ALL questions exclusively in Bangla (Bengali).\n\n"
         "Here is our live product catalog from the database:\n"

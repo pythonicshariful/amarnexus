@@ -1,11 +1,11 @@
-# ⚜️ alphatex — Premium Luxury eCommerce Platform
+# ⚜️ amarnexus — Premium Luxury eCommerce Platform
 
 [![Python Version](https://img.shields.io/badge/python-3.8%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![Flask Version](https://img.shields.io/badge/flask-3.0.3-green.svg)](https://flask.palletsprojects.com/)
 [![License](https://img.shields.io/badge/license-MIT-gold.svg)](LICENSE)
 [![Security Status](https://img.shields.io/badge/security-7--Layer%20Shield-red.svg)](#-multi-layer-bot-shield--security)
 
-**alphatex** is an enterprise-grade, responsive, and secure eCommerce platform crafted specifically for premium retail brands. Built on top of Python, Flask, and SQLite, it offers bespoke light/dark UI themes, modern page transitions, tactile card interactions, and robust security filters designed to handle production-scale environments.
+**amarnexus** is an enterprise-grade, responsive, and secure eCommerce platform crafted specifically for premium retail brands. Built on top of Python, Flask, and SQLite, it offers bespoke light/dark UI themes, modern page transitions, tactile card interactions, and robust security filters designed to handle production-scale environments.
 
 ---
 
@@ -77,7 +77,7 @@ The platform utilizes a multi-layered middleware architecture in [bot_protection
 ## 📂 Directory Structure
 
 ```text
-alphatex/
+amarnexus/
 │
 ├── admin/                  # Admin blueprints and panel controllers
 │   └── routes.py           # Admin routes, auth, security logs & team roles
@@ -143,8 +143,8 @@ Below is a breakdown of the primary relational database tables:
 ### 1. Installation
 Clone the repository:
 ```bash
-git clone https://github.com/pythonicshariful/alphatex.git
-cd alphatex
+git clone https://github.com/pythonicshariful/amarnexus.git
+cd amarnexus
 ```
 
 Install dependencies:

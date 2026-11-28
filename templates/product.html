@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
 {# ── SEO computed values ──────────────────────────────────────────────────── #}
-{% set seo_title = product.meta_title or (product.name ~ ' | Alphatex') %}
-{% set seo_description = product.meta_description or ('Shop ' ~ product.name ~ ' at Alphatex — premium luxury fashion.')
+{% set seo_title = product.meta_title or (product.name ~ ' | Amarnexus') %}
+{% set seo_description = product.meta_description or ('Shop ' ~ product.name ~ ' at Amarnexus — premium luxury fashion.')
 %}
-{% set seo_keywords = product.meta_keywords or (product.name ~ ', Alphatex, luxury fashion') %}
+{% set seo_keywords = product.meta_keywords or (product.name ~ ', Amarnexus, luxury fashion') %}
 {% set canonical_url = request.url_root.rstrip('/') ~ '/product/' ~ product.id %}
 
 {% block title %}{{ seo_title }}{% endblock %}
@@ -24,7 +24,7 @@
 <meta property="og:image" content="{{ og_image }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
-<meta property="og:site_name" content="Alphatex">
+<meta property="og:site_name" content="Amarnexus">
 <meta property="og:locale" content="en_US">
 <meta property="product:price:amount" content="{{ product.price | replace('৳','') | replace('$','') | trim }}">
 <meta property="product:price:currency" content="BDT">

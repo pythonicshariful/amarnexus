@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}alphatex | Premium Luxury{% endblock %}</title>
-    <meta name="description" content="alphatex — The pinnacle of modern luxury fashion.">
+    <title>{% block title %}amarnexus | Premium Luxury{% endblock %}</title>
+    <meta name="description" content="amarnexus — The pinnacle of modern luxury fashion.">
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/favicon-32.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
@@ -65,8 +65,8 @@
     <header class="{% block header_class %}{% endblock %}">
         <div class="logo">
             <a href="{{ url_for('shop.index') }}" class="logo-link">
-                <img src="{{ url_for('static', filename='images/logo.webp') }}" alt="Alphatex Logo" class="logo-img">
-                <span class="logo-text">alphatex</span>
+                <img src="{{ url_for('static', filename='images/logo.webp') }}" alt="Amarnexus Logo" class="logo-img">
+                <span class="logo-text">amarnexus</span>
             </a>
         </div>
 
@@ -270,10 +270,10 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <div style="display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1rem;">
-                    <img src="/static/images/logo.webp" alt="alphatex"
+                    <img src="/static/images/logo.webp" alt="amarnexus"
                         style="height:28px;width:auto;filter:brightness(1) invert(0);">
                     <span
-                        style="font-family:'Century Gothic',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:.12em;color:var(--text);">alphatex</span>
+                        style="font-family:'Century Gothic',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:.12em;color:var(--text);">amarnexus</span>
                 </div>
                 <p style="color:var(--text-secondary);font-size:0.85rem;line-height:1.6;">Defining modern luxury through
                     exceptional craftsmanship and timeless design for the discerning individual.</p>
@@ -320,7 +320,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 alphatex. All Rights Reserved.</p>
+            <p>&copy; 2026 amarnexus. All Rights Reserved.</p>
             <div class="payment-methods">
                 <i class="fa-brands fa-cc-visa fa-lg"></i>
                 <i class="fa-brands fa-cc-mastercard fa-lg"></i>
@@ -457,18 +457,18 @@
             <span class="chat-tooltip">Chat on WhatsApp</span>
         </a>
         <!-- Messenger Chat -->
-        {% set msgr_val = site_settings.get('social_messenger', 'alphatex') %}
+        {% set msgr_val = site_settings.get('social_messenger', 'amarnexus') %}
         {% set msgr_url = msgr_val if msgr_val.startswith('http') else 'https://m.me/' ~ msgr_val %}
         <a href="{{ msgr_url }}" target="_blank" class="floating-chat-btn messenger" aria-label="Chat on Messenger">
             <i class="fa-brands fa-facebook-messenger"></i>
             <span class="chat-tooltip">Chat on Messenger</span>
         </a>
-        <!-- Alphatex AI Chat Button -->
-        <button class="floating-chat-btn ai-chat" id="ai-chat-trigger" aria-label="Chat with Alphatex AI"
+        <!-- Amarnexus AI Chat Button -->
+        <button class="floating-chat-btn ai-chat" id="ai-chat-trigger" aria-label="Chat with Amarnexus AI"
             style="display:flex; align-items:center; justify-content:center; padding:0; background: var(--surface);">
             <img src="{{ url_for('static', filename='images/logo.webp') }}" alt="AI"
                 style="width:26px; height:26px; object-fit:contain;">
-            <span class="chat-tooltip">Show Chat with Alphatex Ai</span>
+            <span class="chat-tooltip">Show Chat with Amarnexus Ai</span>
         </button>
     </div>
     <div class="ai-chat-window" id="ai-chat-window">
@@ -489,7 +489,7 @@
                 </div>
                 <div class="ai-msg-content">
                     <div class="ai-msg-bubble">
-                        Hello! Welcome to <strong>Alphatex</strong>. How can I help you today?
+                        Hello! Welcome to <strong>Amarnexus</strong>. How can I help you today?
                     </div>
                     <!-- Initial Action Buttons -->
                     <div class="ai-msg-actions" id="initial-actions">
@@ -599,7 +599,7 @@
 
             function showMainMenu() {
                 appendBotMessage(
-                    "Hello! Welcome to **Alphatex**. How can I help you today?",
+                    "Hello! Welcome to **Amarnexus**. How can I help you today?",
                     [
                         { text: "Message", action: "message" },
                         { text: "FAQ", action: "faq" }
