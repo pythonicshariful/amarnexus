@@ -142,12 +142,21 @@ def migrate_legacy_image(product, static_root: str) -> bool:
         return False
 
     src = os.path.join(static_root, 'images', product.image)
+    if not os.path.exists(src):
+        # Legacy seeds name .jpg files that only exist as .webp on disk.
+        base, _ = os.path.splitext(src)
+        webp_src = base + '.webp'
+        if os.path.exists(webp_src):
+            src = webp_src
     fields = process_product_image_from_path(src, product.id, 1, alt_text=product.name)
     if not fields:
         return False
 
     pi = ProductImage(**fields)
     db.session.add(pi)
+    # Keep the legacy thumbnail field pointing at a file that exists.
+    if product.image != os.path.basename(src):
+        product.image = os.path.basename(src)
     db.session.commit()
     print(f'[Migration] Product {product.id} "{product.name}" -> hero WebP created.')
     return True
