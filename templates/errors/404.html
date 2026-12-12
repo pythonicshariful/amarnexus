@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}404 Not Found | amarnexus{% endblock %}
+{% block title %}404 পাওয়া যায়নি | amarnexus{% endblock %}
 {% block content %}
 <style>
 .error-page {
@@ -24,11 +24,11 @@
 <div class="error-page">
     <div class="error-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
     <div class="error-code">404</div>
-    <h1 class="error-title">Page Not Found</h1>
-    <p class="error-msg">The page you're looking for doesn't exist or has been moved. Check the URL or browse our collections.</p>
+    <h1 class="error-title">পৃষ্ঠাটি পাওয়া যায়নি</h1>
+    <p class="error-msg">আপনি যে পৃষ্ঠাটি খুঁজছেন তা নেই অথবা সরিয়ে নেওয়া হয়েছে। URL টি যাচাই করুন অথবা আমাদের কালেকশন দেখুন।</p>
     <div class="error-actions">
-        <a href="{{ url_for('shop.index') }}" class="btn" style="padding:.9rem 2rem;">← Go Home</a>
-        <a href="{{ url_for('shop.category', cat_id='men') }}" class="btn" style="padding:.9rem 2rem; background:transparent; border:1px solid var(--border); color:var(--text);">Browse Shop</a>
+        <a href="{{ url_for('shop.index') }}" class="btn" style="padding:.9rem 2rem;">← হোমে যান</a>
+        <a href="{{ url_for('shop.category', cat_id='men') }}" class="btn" style="padding:.9rem 2rem; background:transparent; border:1px solid var(--border); color:var(--text);">শপ দেখুন</a>
     </div>
 </div>
 {% endblock %}

@@ -2,8 +2,8 @@
 
 {% block account_content %}
 <div class="dashboard-header">
-    <h1 class="dashboard-title">Order History</h1>
-    <p class="dashboard-subtitle">Review status, shipping details, and items of your current/previous orders.</p>
+    <h1 class="dashboard-title">অর্ডারের ইতিহাস</h1>
+    <p class="dashboard-subtitle">আপনার বর্তমান/পূর্ববর্তী অর্ডারের স্ট্যাটাস, শিপিং বিবরণ ও আইটেমসমূহ দেখুন।</p>
 </div>
 
 <div class="profile-card">
@@ -12,11 +12,11 @@
         <table class="orders-table">
             <thead>
                 <tr>
-                    <th>Order ID</th>
-                    <th>Placed On</th>
-                    <th>Status</th>
-                    <th>Total</th>
-                    <th>Actions</th>
+                    <th>অর্ডার আইডি</th>
+                    <th>অর্ডারের তারিখ</th>
+                    <th>স্ট্যাটাস</th>
+                    <th>মোট</th>
+                    <th>অ্যাকশন</th>
                 </tr>
             </thead>
             <tbody>
@@ -32,7 +32,7 @@
                     <td style="font-weight: 600;">{{ order.total_amount }}</td>
                     <td>
                         <a href="{{ url_for('user.order_detail', order_id=order.id) }}" style="color: var(--accent); display: inline-flex; align-items: center; gap: 0.3rem;">
-                            <i class="fa-regular fa-eye"></i> View Order
+                            <i class="fa-regular fa-eye"></i> অর্ডার দেখুন
                         </a>
                     </td>
                 </tr>
@@ -64,9 +64,9 @@
     {% else %}
     <div style="text-align: center; padding: 3rem 1.5rem; color: var(--text-2);">
         <i class="fa-solid fa-bag-shopping fa-3x" style="margin-bottom: 1.5rem; opacity: 0.5;"></i>
-        <h3>No Orders Placed</h3>
-        <p style="margin-bottom: 2rem;">You haven't ordered any premium products yet.</p>
-        <a href="{{ url_for('shop.index') }}" class="btn btn-fill" style="padding: 0.75rem 2.5rem;">Explore Catalog</a>
+        <h3>কোনো অর্ডার করা হয়নি</h3>
+        <p style="margin-bottom: 2rem;">আপনি এখনো কোনো প্রিমিয়াম পণ্য অর্ডার করেননি।</p>
+        <a href="{{ url_for('shop.index') }}" class="btn btn-fill" style="padding: 0.75rem 2.5rem;">ক্যাটালগ দেখুন</a>
     </div>
     {% endif %}
 </div>

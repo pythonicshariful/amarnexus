@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}Register | amarnexus{% endblock %}
+{% block title %}রেজিস্টার | amarnexus{% endblock %}
 {% block header_class %}solid-header{% endblock %}
 
 {% block content %}
 <div class="page-header">
-    <h1 class="reveal">Create Account</h1>
-    <p class="reveal" style="color: var(--text-secondary);">Join our exclusive members club.</p>
+    <h1 class="reveal">অ্যাকাউন্ট তৈরি করুন</h1>
+    <p class="reveal" style="color: var(--text-secondary);">আমাদের এক্সক্লুসিভ মেম্বারস ক্লাবে যোগ দিন।</p>
 </div>
 
 <section class="section" style="padding-top: 4rem;">
@@ -22,16 +22,16 @@
         {% endwith %}
         <form method="POST" action="/register">
             <div class="form-group">
-                <input type="text" name="username" class="form-control" placeholder="Choose a Username" required>
+                <input type="text" name="username" class="form-control" placeholder="একটি ইউজারনেম বেছে নিন" required>
             </div>
             <div class="form-group">
-                <input type="password" name="password" class="form-control" placeholder="Choose a Password" required>
+                <input type="password" name="password" class="form-control" placeholder="একটি পাসওয়ার্ড বেছে নিন" required>
             </div>
             <div style="text-align: center; margin-top: 3rem;">
-                <button type="submit" class="btn">Register</button>
+                <button type="submit" class="btn">রেজিস্টার করুন</button>
             </div>
             <div style="text-align: center; margin-top: 2rem;">
-                <p style="color: var(--text-secondary);">Already have an account? <a href="/login" style="color: var(--accent-color);">Sign in</a>.</p>
+                <p style="color: var(--text-secondary);">ইতিমধ্যে অ্যাকাউন্ট আছে? <a href="/login" style="color: var(--accent-color);">লগইন করুন</a>.</p>
             </div>
         </form>
     </div>

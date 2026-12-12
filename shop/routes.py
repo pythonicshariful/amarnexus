@@ -203,7 +203,7 @@ def contact():
         from bot_protection import verify_captcha
         token = data.get('cf-turnstile-response') or data.get('g-recaptcha-response') or data.get('simple_captcha_answer')
         if not verify_captcha(response_token=token, form_type='login'):
-            return jsonify({'error': 'Security check / Captcha failed. Please try again.'}), 400
+            return jsonify({'error': 'নিরাপত্তা যাচাই ব্যর্থ হয়েছে। আবার চেষ্টা করুন।'}), 400
 
         name = data.get('name', '').strip()
         email = data.get('email', '').strip()
@@ -212,7 +212,7 @@ def contact():
         phone = data.get('phone', '').strip()
 
         if not name or not email or not subject or not message:
-            return jsonify({'error': 'Please fill all required fields.'}), 400
+            return jsonify({'error': 'অনুগ্রহ করে সব আবশ্যিক ঘর পূরণ করুন।'}), 400
 
         from models import ContactMessage
         msg = ContactMessage(name=name, email=email, subject=subject, message=message)
@@ -229,16 +229,16 @@ def subscribe_newsletter():
     data = request.get_json() or {}
     email = data.get('email', '').strip()
     if not email:
-        return jsonify({'error': 'Email address is required.'}), 400
+        return jsonify({'error': 'ইমেইল ঠিকানা দিন।'}), 400
     
     import re
     if not re.match(r'[^@]+@[^@]+\.[^@]+', email):
-        return jsonify({'error': 'Invalid email address.'}), 400
+        return jsonify({'error': 'সঠিক ইমেইল ঠিকানা দিন।'}), 400
         
     from models import NewsletterSubscriber
     existing = NewsletterSubscriber.query.filter_by(email=email).first()
     if existing:
-        return jsonify({'error': 'This email is already subscribed.'}), 400
+        return jsonify({'error': 'এই ইমেইল দিয়ে আগেই সাবস্ক্রাইব করা আছে।'}), 400
         
     try:
         sub = NewsletterSubscriber(email=email)
@@ -247,7 +247,7 @@ def subscribe_newsletter():
         return jsonify({'ok': True})
     except Exception:
         db.session.rollback()
-        return jsonify({'error': 'Database error occurred. Please try again.'}), 500
+        return jsonify({'error': 'একটি সমস্যা হয়েছে। আবার চেষ্টা করুন।'}), 500
 
 @shop_bp.route('/faq')
 def faq():
@@ -340,15 +340,15 @@ def checkout():
         order_notes = data.get('order_notes', '').strip()
         
         if not cart_items:
-            return jsonify({'error': 'Your cart is empty.'}), 400
+            return jsonify({'error': 'আপনার কার্ট খালি।'}), 400
             
         if current_user.is_authenticated:
             address_id = data.get('address_id')
             if not address_id:
-                return jsonify({'error': 'Please select a delivery address.'}), 400
+                return jsonify({'error': 'অনুগ্রহ করে ডেলিভারির ঠিকানা নির্বাচন করুন।'}), 400
             addr = DeliveryAddress.query.filter_by(id=address_id, user_id=current_user.id).first()
             if not addr:
-                return jsonify({'error': 'Invalid delivery address.'}), 400
+                return jsonify({'error': 'ডেলিভারির ঠিকানা সঠিক নয়।'}), 400
             
             user_id = current_user.id
             addr_id = addr.id
@@ -361,13 +361,22 @@ def checkout():
             guest_address = data.get('guest_address', '').strip()
             
             if not guest_name or not guest_phone or not guest_address:
-                return jsonify({'error': 'Please fill all guest recipient information.'}), 400
+                return jsonify({'error': 'অনুগ্রহ করে নাম, ফোন ও ঠিকানার সব তথ্য পূরণ করুন।'}), 400
                 
             user_id = None
             addr_id = None
             shipping_address = f"Recipient Name: {guest_name}\nPhone: {guest_phone}\nAddress: {guest_address}"
             redirect_url = url_for('shop.guest_order_success', order_id=0) # will replace below
             
+        # Chosen colour/size per item -> order notes for admin
+        variant_lines = []
+        for _item in cart_items:
+            _variant = str(_item.get('variant') or '').strip()
+            if _variant:
+                variant_lines.append(f"{_item.get('name', 'প্রোডাক্ট')} — {_variant}")
+        if variant_lines:
+            order_notes = (order_notes + '\n' if order_notes else '') + '\n'.join(variant_lines)
+
         # Create order
         total = 0.0
         order = Order(
@@ -385,10 +394,10 @@ def checkout():
             qty = int(item.get('qty', 1))
             prod = Product.query.get(product_id)
             if not prod:
-                return jsonify({'error': f"Product '{item.get('name', 'Unknown')}' is no longer available. Please remove it from your cart."}), 400
+                return jsonify({'error': f"'{item.get('name', 'প্রোডাক্ট')}' এখন আর পাওয়া যাচ্ছে না। কার্ট থেকে সরিয়ে ফেলুন।"}), 400
             
             if prod.stock < qty:
-                return jsonify({'error': f"Only {prod.stock} units of '{prod.name}' are available. Please reduce your quantity."}), 400
+                return jsonify({'error': f"'{prod.name}' মাত্র {prod.stock}টি স্টকে আছে। পরিমাণ কমিয়ে দিন।"}), 400
             
             prod.stock -= qty
             
@@ -463,7 +472,7 @@ def checkout_add_address():
         phone = '+' + phone
 
     if not recipient_name or not phone or not division or not district or not upazila:
-        return jsonify({'error': 'Please fill all required fields.'}), 400
+        return jsonify({'error': 'অনুগ্রহ করে সব আবশ্যিক ঘর পূরণ করুন।'}), 400
 
     if label not in ADDRESS_LABELS:
         label = 'Home'
@@ -585,14 +594,14 @@ def api_ai_chat():
     # Retrieve Gemini API Key from environment
     gemini_key = os.environ.get('GEMINI_API_KEY')
     if not gemini_key:
-        return jsonify({'error': 'AI chat is currently unavailable.'}), 503
+        return jsonify({'error': 'চ্যাট সেবা এই মুহূর্তে পাওয়া যাচ্ছে না।'}), 503
         
     data = request.get_json() or {}
     user_message = data.get('message', '').strip()
     history = data.get('history', [])
     
     if not user_message:
-        return jsonify({'error': 'Message is required.'}), 400
+        return jsonify({'error': 'বার্তা লিখুন।'}), 400
         
     # Retrieve product catalog to build RAG context
     try:
@@ -668,8 +677,8 @@ def api_ai_chat():
             if candidates:
                 bot_text = candidates[0].get('content', {}).get('parts', [{}])[0].get('text', '')
                 return jsonify({'reply': bot_text})
-            return jsonify({'error': 'No response candidate received.'}), 500
+            return jsonify({'error': 'দুঃখিত, উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।'}), 500
         else:
-            return jsonify({'error': f"Gemini API returned status code {res.status_code}."}), 500
+            return jsonify({'error': 'দুঃখিত, এই মুহূর্তে উত্তর দেওয়া যাচ্ছে না।'}), 500
     except Exception as e:
-        return jsonify({'error': f"Failed to connect to AI server: {str(e)}"}), 500
+        return jsonify({'error': 'দুঃখিত, সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।'}), 500

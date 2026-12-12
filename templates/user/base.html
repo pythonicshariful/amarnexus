@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}My Account | amarnexus{% endblock %}
+{% block title %}আমার অ্যাকাউন্ট | amarnexus{% endblock %}
 
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
@@ -13,8 +13,8 @@
     <aside class="account-sidebar">
         <div class="sidebar-user-info">
             <div class="avatar-wrapper">
-                <img src="{{ current_user.avatar_url }}" alt="Profile Picture" class="avatar-image" id="avatar-preview">
-                <label for="avatar-input" class="avatar-edit-btn" title="Change Avatar">
+                <img src="{{ current_user.avatar_url }}" alt="প্রোফাইল ছবি" class="avatar-image" id="avatar-preview">
+                <label for="avatar-input" class="avatar-edit-btn" title="অ্যাভাটার পরিবর্তন করুন">
                     <i class="fa-solid fa-camera"></i>
                 </label>
                 <form id="avatar-form" class="avatar-input-wrapper">
@@ -27,24 +27,24 @@
 
         <nav class="account-nav">
             <a href="{{ url_for('user.dashboard') }}" class="account-nav-item {% if request.endpoint == 'user.dashboard' %}active{% endif %}">
-                <i class="fa-solid fa-chart-line"></i> Dashboard
+                <i class="fa-solid fa-chart-line"></i> ড্যাশবোর্ড
             </a>
             <a href="{{ url_for('user.profile') }}" class="account-nav-item {% if request.endpoint == 'user.profile' %}active{% endif %}">
-                <i class="fa-regular fa-user"></i> Profile Details
+                <i class="fa-regular fa-user"></i> প্রোফাইলের বিবরণ
             </a>
             <a href="{{ url_for('user.addresses') }}" class="account-nav-item {% if request.endpoint in ['user.addresses', 'user.address_add', 'user.address_edit'] %}active{% endif %}">
-                <i class="fa-solid fa-location-dot"></i> Delivery Addresses
+                <i class="fa-solid fa-location-dot"></i> ডেলিভারি ঠিকানা
             </a>
             <a href="{{ url_for('user.orders') }}" class="account-nav-item {% if request.endpoint in ['user.orders', 'user.order_detail'] %}active{% endif %}">
-                <i class="fa-solid fa-bag-shopping"></i> My Orders
+                <i class="fa-solid fa-bag-shopping"></i> আমার অর্ডারসমূহ
             </a>
             {% if not current_user.social_provider or current_user.password_hash %}
             <a href="{{ url_for('user.change_password') }}" class="account-nav-item {% if request.endpoint == 'user.change_password' %}active{% endif %}">
-                <i class="fa-solid fa-key"></i> Change Password
+                <i class="fa-solid fa-key"></i> পাসওয়ার্ড পরিবর্তন করুন
             </a>
             {% endif %}
             <a href="{{ url_for('auth.logout') }}" class="account-nav-item" style="margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1.5rem; color: var(--danger);">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> লগআউট
             </a>
         </nav>
     </aside>
@@ -84,20 +84,20 @@ document.addEventListener('DOMContentLoaded', function() {
                     if (data.success) {
                         preview.src = data.url;
                         if (typeof showToast === 'function') {
-                            showToast('Profile picture updated!', 'success');
+                            showToast('প্রোফাইল ছবি আপডেট হয়েছে!', 'success');
                         } else {
-                            alert('Profile picture updated successfully!');
+                            alert('প্রোফাইল ছবি সফলভাবে আপডেট হয়েছে!');
                         }
                     } else {
                         preview.src = originalSrc;
-                        alert(data.error || 'Upload failed');
+                        alert(data.error || 'আপলোড ব্যর্থ হয়েছে');
                     }
                 })
                 .catch(err => {
                     preview.style.opacity = '1';
                     preview.src = originalSrc;
                     console.error(err);
-                    alert('An error occurred during upload.');
+                    alert('আপলোডের সময় একটি সমস্যা হয়েছে।');
                 });
             }
         });

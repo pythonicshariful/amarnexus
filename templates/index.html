@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}amarnexus | Luxury Fashion{% endblock %}
+{% block title %}amarnexus | প্রিমিয়াম ফ্যাশন ও লাইফস্টাইল{% endblock %}
 {% block header_class %}{% endblock %}
 
 {% block content %}
@@ -31,11 +31,11 @@
         {% else %}
         <!-- Fallback if no slides exist in DB -->
         <div class="carousel-slide">
-            <img src="{{ url_for('static', filename='images/carousel_1.webp') }}" alt="Default Slide"
+            <img src="{{ url_for('static', filename='images/carousel_1.webp') }}" alt="amarnexus"
                 class="parallax-img">
             <div class="hero-overlay"></div>
             <div class="slide-content">
-                <h1 class="slide-title">Welcome to<br>amarnexus</h1>
+                <h1 class="slide-title">amarnexus-এ<br>স্বাগতম</h1>
             </div>
         </div>
         {% endif %}
@@ -70,8 +70,8 @@
     <div class="flash-header">
         <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
             <span class="flash-badge" style="background:var(--accent); color:#000;"><i class="fa-solid fa-star"></i>
-                Recommended</span>
-            <h2 style="font-size:1.6rem;font-weight:400;">Recommended For You</h2>
+                আপনার জন্য</span>
+            <h2 style="font-size:1.6rem;font-weight:400;">আপনার জন্য সুপারিশকৃত</h2>
         </div>
     </div>
     <div class="flash-track">
@@ -92,7 +92,7 @@
 
                     {% if product.stock <= 0 %} <div
                         style="position:absolute; top:10px; left:10px; background:rgba(232,65,24,0.9); color:#fff; font-size:.62rem; font-weight:700; text-transform:uppercase; padding:.3rem .6rem; border-radius:4px; z-index:10; letter-spacing:.05em;">
-                        Out of Stock
+                        স্টক শেষ
                 </div>
                 {% endif %}
 
@@ -112,7 +112,7 @@
                 {% endif %}
             </div>
             <div class="flash-progress-wrap">
-                <div class="flash-progress-label"><span>Claimed</span><span>{{ [55,70,82,40,65,90]|random }}%</span>
+                <div class="flash-progress-label"><span>বিক্রি হয়েছে</span><span>{{ [55,70,82,40,65,90]|random }}%</span>
                 </div>
                 <div class="flash-progress-bar">
                     <div class="flash-progress-fill" style="width:{{ [55,70,82,40,65,90]|random }}%;"></div>
@@ -120,21 +120,29 @@
             </div>
             <div style="display:flex; gap:.5rem; margin-top:.5rem;">
                 {% if product.stock > 0 %}
+                {% if current_user.is_authenticated %}
                 <button class="btn btn-sm add-to-cart-btn"
                     style="flex:1; padding:.5rem .25rem; font-size:.7rem; text-align:center;"
                     onclick="event.preventDefault();addToCart('{{ product.id }}','{{ product.name }}','{{ product.price }}','{{ product.image }}',this)">
-                    Add to Cart
+                    কার্টে যোগ করুন
                 </button>
                 <button class="btn btn-sm btn-accent order-now-btn"
                     style="flex:1; background:var(--accent); color:#000; border:1px solid var(--accent); padding:.5rem .25rem; font-size:.7rem; text-align:center;"
                     onclick="event.preventDefault();buyNow('{{ product.id }}','{{ product.name }}','{{ product.price }}','{{ product.image }}')">
-                    Order Now
+                    এখনই কিনুন
                 </button>
+                {% else %}
+                <button class="btn btn-sm btn-accent direct-order-btn"
+                    style="flex:1; background:var(--accent); color:#000; border:1px solid var(--accent); padding:.5rem .25rem; font-size:.7rem; text-align:center;"
+                    onclick="event.preventDefault();directOrder('{{ product.id }}','{{ product.name }}','{{ product.price }}','{{ product.image }}')">
+                    সরাসরি অর্ডার করুন
+                </button>
+                {% endif %}
                 {% else %}
                 <button class="btn btn-sm"
                     style="flex:1; padding:.5rem .25rem; font-size:.7rem; text-align:center; background:var(--surface-2); color:var(--text-2); border:1px solid var(--border); cursor:not-allowed;"
                     disabled>
-                    Out of Stock
+                    স্টক শেষ
                 </button>
                 {% endif %}
             </div>
@@ -147,13 +155,13 @@
 <!-- ─── Featured Products ──────────────────────────── -->
 <section class="section" style="background:var(--surface);border-top:1px solid var(--border);">
     <div class="section-header reveal">
-        <span class="section-label">Curated Picks</span>
-        <h2>Featured Arrivals</h2>
+        <span class="section-label">বাছাই করা</span>
+        <h2>ফিচার্ড প্রোডাক্ট</h2>
     </div>
     <div class="products-grid" id="product-grid">
         {% for product in featured %}
         <div class="product-card reveal" data-category="{{ product.category_id }}">
-            {% if loop.index <= 2 %} <span class="product-badge badge-new">New</span>
+            {% if loop.index <= 2 %} <span class="product-badge badge-new">নতুন</span>
                 {% endif %}
                 <button class="wishlist-btn" data-id="{{ product.id }}">
                     <i class="fa-regular fa-heart"></i>
@@ -176,20 +184,28 @@
                             width="600" height="750" style="aspect-ratio:4/5;">
                         {% endif %}
                         {% if product.stock <= 0 %} <div class="oos-badge">
-                            Out of Stock
+                            স্টক শেষ
                     </div>
                     {% endif %}
                     <div class="product-quick">
                         {% if product.stock > 0 %}
+                        {% if current_user.is_authenticated %}
                         <button class="add-to-cart-btn"
                             onclick="event.preventDefault();addToCart('{{ product.id }}','{{ product.name }}','{{ product.price }}','{{ product.image }}',this)">
                             <i class="fa-solid fa-cart-shopping"></i>
-                            Add to Cart
+                            কার্টে যোগ করুন
                         </button>
+                        {% else %}
+                        <button class="add-to-cart-btn direct-order-btn"
+                            onclick="event.preventDefault();directOrder('{{ product.id }}','{{ product.name }}','{{ product.price }}','{{ product.image }}')">
+                            <i class="fa-solid fa-bolt"></i>
+                            সরাসরি অর্ডার করুন
+                        </button>
+                        {% endif %}
                         {% else %}
                         <button class="out-of-stock-btn" disabled>
                             <i class="fa-solid fa-circle-xmark"></i>
-                            Out of Stock
+                            স্টক শেষ
                         </button>
                         {% endif %}
                     </div>
@@ -212,7 +228,7 @@
             <p class="product-price"><span class="price-new">৳{{ product.price }}</span></p>
             {% endif %}
             <a href="{{ url_for('shop.product_detail', slug=product.slug) }}" class="view-details-btn">
-                View Details
+                বিস্তারিত দেখুন
                 <i class="fa-solid fa-arrow-right"></i>
             </a>
         </div>
@@ -225,8 +241,8 @@
 <!-- ─── Bento Categories ───────────────────────────── -->
 <section class="section">
     <div class="section-header reveal">
-        <span class="section-label">Collections</span>
-        <h2>Shop by Category</h2>
+        <span class="section-label">কালেকশন</span>
+        <h2>ক্যাটাগরি অনুযায়ী কিনুন</h2>
     </div>
     <div class="bento-grid reveal">
         {% for category in categories %}
@@ -236,9 +252,9 @@
                 class="parallax-img">
             <div class="bento-overlay"></div>
             <div class="bento-info">
-                <div class="bento-tag">Explore</div>
+                <div class="bento-tag">দেখুন</div>
                 <div class="bento-title">{{ category.name }}</div>
-                <div class="bento-shop">Shop Now <i class="fa-solid fa-arrow-right"></i></div>
+                <div class="bento-shop">এখনই কিনুন <i class="fa-solid fa-arrow-right"></i></div>
             </div>
         </div>
         {% endfor %}
@@ -247,15 +263,15 @@
             style="background:var(--accent-dim);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.8rem;cursor:pointer;"
             onclick="window.location.href='{{ url_for('shop.contact') }}'">
             <i class="fa-solid fa-envelope-open-text" style="font-size:2.5rem;color:var(--accent);"></i>
-            <p style="font-family:var(--font-h);font-size:1.3rem;color:var(--text-1);">Contact Us</p>
-            <p style="font-size:.75rem;color:var(--text-2);text-align:center;padding:0 1rem;">Personal styling & bespoke
-                inquiries</p>
+            <p style="font-family:var(--font-h);font-size:1.3rem;color:var(--text-1);">যোগাযোগ করুন</p>
+            <p style="font-size:.75rem;color:var(--text-2);text-align:center;padding:0 1rem;">যেকোনো জিজ্ঞাসা বা সাহায্যের জন্য
+                আমাদের মেসেজ করুন</p>
         </div>
         <div class="bento-item"
             style="background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.6rem;cursor:default;">
-            <p style="font-family:var(--font-h);font-size:1.5rem;color:var(--accent);letter-spacing:.1em;">Free</p>
-            <p style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-2);">Shipping Over
-                ৳2000</p>
+            <p style="font-family:var(--font-h);font-size:1.5rem;color:var(--accent);letter-spacing:.1em;">ফ্রি</p>
+            <p style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-2);">৳২০০০-এর বেশি অর্ডারে
+                ডেলিভারি</p>
         </div>
     </div>
 </section>
@@ -265,10 +281,9 @@
 <section class="section"
     style="background:var(--surface); border-top:1px solid var(--border); overflow:hidden; padding-bottom: 4rem;">
     <div class="section-header reveal">
-        <span class="section-label">Testimonials</span>
-        <h2>What Our Customers Say</h2>
-        <p style="margin-top:0.5rem; font-size:1.1rem; font-family:var(--font-h); color:var(--text-2);">Join thousands
-            of satisfied customers who trust us</p>
+        <span class="section-label">ক্রেতাদের মতামত</span>
+        <h2>আমাদের ক্রেতারা যা বলেন</h2>
+        <p style="margin-top:0.5rem; font-size:1.1rem; font-family:var(--font-h); color:var(--text-2);">হাজারো সন্তুষ্ট ক্রেতার আস্থার নাম amarnexus</p>
     </div>
 
     <div class="testimonials-marquee-container reveal">

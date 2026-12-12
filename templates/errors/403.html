@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}403 Forbidden | amarnexus{% endblock %}
+{% block title %}403 নিষিদ্ধ | amarnexus{% endblock %}
 {% block content %}
 <style>
 .error-page {
@@ -27,11 +27,11 @@
 <div class="error-page">
     <div class="error-icon"><i class="fa-solid fa-shield-halved"></i></div>
     <div class="error-code">403</div>
-    <h1 class="error-title">Access Denied</h1>
-    <p class="error-msg">Our security systems have flagged this request. If you believe this is a mistake, please contact support.</p>
+    <h1 class="error-title">প্রবেশাধিকার অস্বীকৃত</h1>
+    <p class="error-msg">আমাদের নিরাপত্তা ব্যবস্থা এই অনুরোধটি চিহ্নিত করেছে। আপনি যদি মনে করেন এটি ভুল হয়েছে, অনুগ্রহ করে সাপোর্টে যোগাযোগ করুন।</p>
     <div class="error-actions">
-        <a href="{{ url_for('shop.index') }}" class="btn" style="padding:.9rem 2rem;">← Go Home</a>
-        <a href="{{ url_for('shop.contact') }}" class="btn" style="padding:.9rem 2rem; background:transparent; border:1px solid var(--border); color:var(--text);">Contact Support</a>
+        <a href="{{ url_for('shop.index') }}" class="btn" style="padding:.9rem 2rem;">← হোমে যান</a>
+        <a href="{{ url_for('shop.contact') }}" class="btn" style="padding:.9rem 2rem; background:transparent; border:1px solid var(--border); color:var(--text);">সাপোর্টে যোগাযোগ করুন</a>
     </div>
 </div>
 {% endblock %}

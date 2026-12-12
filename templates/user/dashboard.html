@@ -2,8 +2,8 @@
 
 {% block account_content %}
 <div class="dashboard-header">
-    <h1 class="dashboard-title">Welcome back, {{ current_user.display_name }}</h1>
-    <p class="dashboard-subtitle">Manage your personal info, saved delivery addresses, and track order histories.</p>
+    <h1 class="dashboard-title">আবার স্বাগতম, {{ current_user.display_name }}</h1>
+    <p class="dashboard-subtitle">আপনার ব্যক্তিগত তথ্য ও সংরক্ষিত ডেলিভারি ঠিকানা পরিচালনা করুন এবং অর্ডারের ইতিহাস দেখুন।</p>
 </div>
 
 <!-- Overview Stats Cards -->
@@ -12,21 +12,21 @@
         <div class="stat-icon"><i class="fa-solid fa-bag-shopping"></i></div>
         <div class="stat-info">
             <span class="stat-value">{{ current_user.orders|length }}</span>
-            <span class="stat-label">Total Orders</span>
+            <span class="stat-label">মোট অর্ডার</span>
         </div>
     </div>
     <div class="stat-card">
         <div class="stat-icon"><i class="fa-solid fa-location-dot"></i></div>
         <div class="stat-info">
             <span class="stat-value">{{ addr_count }}</span>
-            <span class="stat-label">Saved Addresses</span>
+            <span class="stat-label">সংরক্ষিত ঠিকানা</span>
         </div>
     </div>
     <div class="stat-card">
         <div class="stat-icon"><i class="fa-regular fa-heart"></i></div>
         <div class="stat-info">
             <span class="stat-value">{{ wishlist_count }}</span>
-            <span class="stat-label">Wishlist Items</span>
+            <span class="stat-label">উইশলিস্টের আইটেম</span>
         </div>
     </div>
 </div>
@@ -34,7 +34,7 @@
 <!-- Profile Completion Indicator Card -->
 <div class="profile-card" style="margin-bottom: 2rem;">
     <div class="profile-card-header" style="border: none; padding-bottom: 0; margin-bottom: 1rem;">
-        <h4 style="font-size: 1.1rem; font-weight: 600;">Profile Completion Status</h4>
+        <h4 style="font-size: 1.1rem; font-weight: 600;">প্রোফাইল সম্পূর্ণতার অবস্থা</h4>
         <span style="font-weight: 600; color: var(--accent);">{{ completion }}%</span>
     </div>
     <div class="progress-container">
@@ -42,8 +42,8 @@
     </div>
     {% if completion < 100 %}
     <p style="font-size: 0.88rem; color: var(--text-2); margin-top: 1rem;">
-        Complete your profile to speed up checkouts!
-        <a href="{{ url_for('user.profile') }}" style="color: var(--accent); text-decoration: underline;">Fill details now</a>
+        দ্রুত চেকআউটের জন্য আপনার প্রোফাইল সম্পূর্ণ করুন!
+        <a href="{{ url_for('user.profile') }}" style="color: var(--accent); text-decoration: underline;">এখনই বিবরণ পূরণ করুন</a>
     </p>
     {% endif %}
 </div>
@@ -51,9 +51,9 @@
 <!-- Recent Orders Card -->
 <div class="profile-card">
     <div class="profile-card-header">
-        <h2 class="profile-card-title">Recent Orders</h2>
+        <h2 class="profile-card-title">সাম্প্রতিক অর্ডারসমূহ</h2>
         {% if recent_orders %}
-        <a href="{{ url_for('user.orders') }}" style="font-size: 0.9rem; color: var(--accent); text-decoration: underline;">View All</a>
+        <a href="{{ url_for('user.orders') }}" style="font-size: 0.9rem; color: var(--accent); text-decoration: underline;">সব দেখুন</a>
         {% endif %}
     </div>
 
@@ -62,11 +62,11 @@
         <table class="orders-table">
             <thead>
                 <tr>
-                    <th>Order ID</th>
-                    <th>Date</th>
-                    <th>Status</th>
-                    <th>Total</th>
-                    <th>Action</th>
+                    <th>অর্ডার আইডি</th>
+                    <th>তারিখ</th>
+                    <th>স্ট্যাটাস</th>
+                    <th>মোট</th>
+                    <th>অ্যাকশন</th>
                 </tr>
             </thead>
             <tbody>
@@ -82,7 +82,7 @@
                     <td style="font-weight: 600;">{{ order.total_amount }}</td>
                     <td>
                         <a href="{{ url_for('user.order_detail', order_id=order.id) }}" style="color: var(--accent);">
-                            <i class="fa-regular fa-eye"></i> View Details
+                            <i class="fa-regular fa-eye"></i> বিবরণ দেখুন
                         </a>
                     </td>
                 </tr>
@@ -93,8 +93,8 @@
     {% else %}
     <div style="text-align: center; padding: 2rem; color: var(--text-2);">
         <i class="fa-solid fa-bag-shopping fa-2x" style="margin-bottom: 1rem; opacity: 0.5;"></i>
-        <p>You haven't placed any orders yet.</p>
-        <a href="{{ url_for('shop.index') }}" class="btn btn-fill" style="display: inline-flex; margin-top: 1rem; padding: 0.6rem 1.5rem; font-size: 0.88rem;">Start Shopping</a>
+        <p>আপনি এখনো কোনো অর্ডার করেননি।</p>
+        <a href="{{ url_for('shop.index') }}" class="btn btn-fill" style="display: inline-flex; margin-top: 1rem; padding: 0.6rem 1.5rem; font-size: 0.88rem;">কেনাকাটা শুরু করুন</a>
     </div>
     {% endif %}
 </div>

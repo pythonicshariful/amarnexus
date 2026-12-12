@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}429 Too Many Requests | amarnexus{% endblock %}
+{% block title %}429 অনেক বেশি অনুরোধ | amarnexus{% endblock %}
 {% block content %}
 <style>
 .error-page {
@@ -25,11 +25,11 @@
 <div class="error-page">
     <div class="error-icon"><i class="fa-solid fa-clock"></i></div>
     <div class="error-code">429</div>
-    <h1 class="error-title">Slow Down!</h1>
-    <p class="error-msg">You've made too many requests in a short time. Please wait a moment before trying again.</p>
-    <div class="countdown" id="countdown">Retry in <span id="secs">60</span>s</div>
+    <h1 class="error-title">একটু ধীরে!</h1>
+    <p class="error-msg">অল্প সময়ে আপনি অনেক বেশি অনুরোধ পাঠিয়েছেন। অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।</p>
+    <div class="countdown" id="countdown"><span id="secs">60</span> সেকেন্ড পর আবার চেষ্টা করুন</div>
     <div class="error-actions">
-        <a href="{{ url_for('shop.index') }}" class="btn" style="padding:.9rem 2rem;" id="retry-btn">← Go Home</a>
+        <a href="{{ url_for('shop.index') }}" class="btn" style="padding:.9rem 2rem;" id="retry-btn">← হোমে যান</a>
     </div>
 </div>
 <script>
@@ -41,7 +41,7 @@ const timer = setInterval(() => {
     el.textContent = secs;
     if (secs <= 0) {
         clearInterval(timer);
-        cd.textContent = 'You can retry now.';
+        cd.textContent = 'আপনি এখন আবার চেষ্টা করতে পারেন।';
     }
 }, 1000);
 </script>

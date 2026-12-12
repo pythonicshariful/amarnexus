@@ -1,17 +1,17 @@
 {% extends "base.html" %}
-{% block title %}Reset Password | amarnexus{% endblock %}
+{% block title %}পাসওয়ার্ড রিসেট করুন | amarnexus{% endblock %}
 
 {% block content %}
 <div class="auth-page">
     <div class="auth-card reveal">
         <div class="auth-logo"><a href="/" style="display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;"><img src="/static/images/logo.webp" alt="amarnexus" style="height:32px;width:auto;"><span style="font-family:Century Gothic,sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:.12em;color:var(--accent);">amarnexus</span></a></div>
-        <h1 class="auth-title">Reset Password</h1>
-        <p class="auth-subtitle">Enter your registered email address to receive an OTP</p>
+        <h1 class="auth-title">পাসওয়ার্ড রিসেট করুন</h1>
+        <p class="auth-subtitle">ওটিপি পেতে আপনার নিবন্ধিত ইমেইল ঠিকানা লিখুন</p>
 
         <form method="POST">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="form-group">
-                <label>Email Address</label>
+                <label>ইমেইল ঠিকানা</label>
                 <input type="email" name="email" class="form-control"
                        placeholder="you@example.com" required>
             </div>
@@ -26,14 +26,14 @@
                     <div class="g-recaptcha" data-sitekey="{{ site_key }}" data-size="invisible" style="margin-bottom: 1rem;"></div>
                 {% elif provider == 'simple_captcha' %}
                     <div class="form-group" style="margin-bottom: 1.25rem;">
-                        <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Security Check: {{ simple_captcha_question }} = ?</label>
-                        <input type="text" name="simple_captcha_answer" class="form-control" placeholder="Enter calculation answer" required>
+                        <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">নিরাপত্তা যাচাই: {{ simple_captcha_question }} = ?</label>
+                        <input type="text" name="simple_captcha_answer" class="form-control" placeholder="হিসাবের উত্তর লিখুন" required>
                     </div>
                 {% endif %}
             {% endif %}
-            <button type="submit" class="btn" style="width:100%;margin-top:1rem;">Send Reset OTP</button>
+            <button type="submit" class="btn" style="width:100%;margin-top:1rem;">রিসেট ওটিপি পাঠান</button>
         </form>
-        <p class="auth-switch"><a href="{{ url_for('auth.login') }}"><i class="fa-solid fa-arrow-left"></i> Back to login</a></p>
+        <p class="auth-switch"><a href="{{ url_for('auth.login') }}"><i class="fa-solid fa-arrow-left"></i> লগইনে ফিরে যান</a></p>
     </div>
 </div>
 {% endblock %}

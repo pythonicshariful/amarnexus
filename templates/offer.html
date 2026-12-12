@@ -15,7 +15,7 @@
 </div>
 {% else %}
 <div class="page-header">
-    <span class="section-label">Special Offer</span>
+    <span class="section-label">বিশেষ অফার</span>
     <h1 class="reveal">{{ offer.title }}</h1>
 </div>
 {% endif %}
@@ -48,22 +48,29 @@
                     {% endif %}
                     {% if product.stock <= 0 %}
                     <div style="position:absolute; top:10px; left:10px; background:rgba(232,65,24,0.9); color:#fff; font-size:.62rem; font-weight:700; text-transform:uppercase; padding:.3rem .6rem; border-radius:4px; z-index:10; letter-spacing:.05em;">
-                        Out of Stock
+                        স্টক শেষ
                     </div>
                     {% endif %}
                     <div class="product-quick">
                         {% if product.stock > 0 %}
+                            {% if current_user.is_authenticated %}
                             <button class="add-to-cart-btn"
                                 onclick="event.preventDefault();addToCart('{{ product.id }}','{{ product.name }}','{{ product.price }}','{{ product.image }}',this)">
-                                Add to Cart
+                                কার্টে যোগ করুন
                             </button>
                             <button class="order-now-btn" style="background:var(--accent); color:#000;"
                                 onclick="event.preventDefault();buyNow('{{ product.id }}','{{ product.name }}','{{ product.price }}','{{ product.image }}')">
-                                Order Now
+                                এখনই কিনুন
                             </button>
+                            {% else %}
+                            <button class="add-to-cart-btn direct-order-btn" style="background:var(--accent); color:#000;"
+                                onclick="event.preventDefault();directOrder('{{ product.id }}','{{ product.name }}','{{ product.price }}','{{ product.image }}')">
+                                সরাসরি অর্ডার করুন
+                            </button>
+                            {% endif %}
                         {% else %}
                             <button style="background:transparent; color:#e84118; font-weight:600; cursor:default; border:none; letter-spacing:0.05em; padding:.5rem 1.1rem;" disabled>
-                                Out of Stock
+                                স্টক শেষ
                             </button>
                         {% endif %}
                         <button class="quick-view-btn qv-trigger" onclick="event.preventDefault(); window.openQuickView('{{ product.id }}', '{{ product.name|replace('\'', '\\\'') }}', '{{ product.price }}', '{{ hero.src(600) if hero else url_for('static', filename='images/' + product.image) }}', '', '{{ url_for('shop.product_detail', slug=product.slug) }}')">
@@ -89,16 +96,16 @@
                 <p class="product-price">৳{{ product.price }}</p>
                 {% endif %}
                 <div class="product-swatches">
-                    <span class="swatch active" style="background:#1a1a1a;" title="Black"></span>
-                    <span class="swatch" style="background:#f5f0e8;" title="Ivory"></span>
-                    <span class="swatch" style="background:#3d2b1f;" title="Brown"></span>
+                    <span class="swatch active" style="background:#1a1a1a;" title="কালো"></span>
+                    <span class="swatch" style="background:#f5f0e8;" title="আইভরি"></span>
+                    <span class="swatch" style="background:#3d2b1f;" title="বাদামি"></span>
                 </div>
             </div>
         </div>
         {% else %}
         <div class="empty-state" style="grid-column: 1 / -1; text-align: center; padding: 4rem;">
-            <h2>More items coming soon!</h2>
-            <p class="text-muted">Stay tuned for amazing deals in this offer.</p>
+            <h2>আরও পণ্য শীঘ্রই আসছে!</h2>
+            <p class="text-muted">এই অফারের দারুণ ডিলের জন্য অপেক্ষা করুন।</p>
         </div>
         {% endfor %}
     </div>

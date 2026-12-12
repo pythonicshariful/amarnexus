@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Verify OTP | amarnexus{% endblock %}
+{% block title %}ওটিপি যাচাই করুন | amarnexus{% endblock %}
 
 {% block content %}
 <div class="auth-page">
     <div class="auth-card reveal">
         <div class="auth-logo"><a href="/" style="display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;"><img src="/static/images/logo.webp" alt="amarnexus" style="height:32px;width:auto;"><span style="font-family:Century Gothic,sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:.12em;color:var(--accent);">amarnexus</span></a></div>
-        <h1 class="auth-title">Enter Your OTP</h1>
-        <p class="auth-subtitle">We sent a 6-digit code to <strong>{{ email }}</strong></p>
-        <p style="color:var(--text-secondary);font-size:.8rem;margin-bottom:2rem;">Code expires in 10 minutes.</p>
+        <h1 class="auth-title">আপনার ওটিপি লিখুন</h1>
+        <p class="auth-subtitle">আমরা ৬-সংখ্যার কোড পাঠিয়েছি <strong>{{ email }}</strong></p>
+        <p style="color:var(--text-secondary);font-size:.8rem;margin-bottom:2rem;">কোডটির মেয়াদ ১০ মিনিট।</p>
 
         <form method="POST">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -15,25 +15,25 @@
             <input type="hidden" name="remember" value="{{ '1' if remember else '' }}">
             {% endif %}
             <div class="form-group">
-                <label>6-Digit OTP</label>
+                <label>৬-সংখ্যার ওটিপি</label>
                 <input type="text" name="otp" class="form-control otp-input" placeholder="— — — — — —"
                        maxlength="6" pattern="\d{6}" required autocomplete="one-time-code">
             </div>
-            <button type="submit" class="btn" style="width:100%;margin-top:1rem;">Verify OTP</button>
+            <button type="submit" class="btn" style="width:100%;margin-top:1rem;">ওটিপি যাচাই করুন</button>
         </form>
 
         <div style="text-align:center;margin-top:2rem;">
             {% if purpose == 'register' %}
             <a href="{{ url_for('auth.register') }}" style="color:var(--accent-color);font-size:.85rem;">
-                <i class="fa-solid fa-arrow-left"></i> Change email
+                <i class="fa-solid fa-arrow-left"></i> ইমেইল পরিবর্তন করুন
             </a>
             {% elif purpose == 'login' %}
             <a href="{{ url_for('auth.login') }}" style="color:var(--accent-color);font-size:.85rem;">
-                <i class="fa-solid fa-arrow-left"></i> Back to login
+                <i class="fa-solid fa-arrow-left"></i> লগইনে ফিরে যান
             </a>
             {% elif purpose == 'reset' %}
             <a href="{{ url_for('auth.reset_request') }}" style="color:var(--accent-color);font-size:.85rem;">
-                <i class="fa-solid fa-arrow-left"></i> Change email
+                <i class="fa-solid fa-arrow-left"></i> ইমেইল পরিবর্তন করুন
             </a>
             {% endif %}
         </div>

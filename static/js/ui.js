@@ -169,7 +169,7 @@ function initSearch() {
                         ${p.compare_at_price && parseFloat(p.compare_at_price) > parseFloat(p.price) 
                             ? `<span class="search-result-price"><span style="color:var(--text-2);text-decoration:line-through;margin-right:6px;font-size:0.9em;">৳${p.compare_at_price}</span>৳${p.price}</span>` 
                             : `<span class="search-result-price">৳${p.price}</span>`}
-                    </div>`).join('') || '<p style="color:var(--text-2);font-size:.85rem;padding:.5rem 0;">No results found.</p>';
+                    </div>`).join('') || '<p style="color:var(--text-2);font-size:.85rem;padding:.5rem 0;">কোনো প্রোডাক্ট পাওয়া যায়নি।</p>';
             } catch {}
         }, 300);
     });
@@ -202,13 +202,13 @@ function renderCart() {
     if (shippingFill) shippingFill.style.width = Math.min(100, (total / FREE_THRESHOLD) * 100) + '%';
     if (shippingText) {
         shippingText.innerHTML = remaining > 0
-            ? `Add <span>৳${remaining.toFixed(0)}</span> more for Free Shipping!`
-            : `<span style="color:var(--success);">🎉 You've got Free Shipping!</span>`;
+            ? `আরও <span>৳${remaining.toFixed(0)}</span> টাকার কেনাকাটায় ফ্রি ডেলিভারি!`
+            : `<span style="color:var(--success);">🎉 অভিনন্দন! আপনার ডেলিভারি সম্পূর্ণ ফ্রি!</span>`;
     }
     if (subtotalEl) subtotalEl.textContent = `৳${total.toFixed(2)}`;
 
     if (!cart.length) {
-        itemsEl.innerHTML = `<div class="cart-empty"><i class="fa-solid fa-bag-shopping"></i><p>Your cart is empty.</p></div>`;
+        itemsEl.innerHTML = `<div class="cart-empty"><i class="fa-solid fa-bag-shopping"></i><p>আপনার কার্ট খালি।</p></div>`;
         return;
     }
     itemsEl.innerHTML = cart.map((item, idx) => `
@@ -216,13 +216,14 @@ function renderCart() {
             <img class="cart-item-img" src="${item.image.startsWith('/') ? item.image.replace(/\.jpg$/i, '.webp') : '/static/images/' + item.image.replace(/\.jpg$/i, '.webp')}" alt="${item.name}">
             <div class="cart-item-info">
                 <div class="cart-item-name">${item.name}</div>
+                ${item.variant ? `<div class="cart-item-variant" style="font-size:.78rem;color:var(--text-2);">${item.variant}</div>` : ''}
                 <div class="cart-item-price">${item.price}</div>
                 <div class="cart-qty">
                     <button class="qty-btn" data-idx="${idx}" data-d="-1">−</button>
                     <span class="qty-num">${item.qty}</span>
                     <button class="qty-btn" data-idx="${idx}" data-d="1">+</button>
                 </div>
-                <span class="cart-item-remove" data-idx="${idx}">Remove</span>
+                <span class="cart-item-remove" data-idx="${idx}">সরিয়ে ফেলুন</span>
             </div>
         </div>`).join('');
 
@@ -238,7 +239,7 @@ function renderCart() {
         btn.addEventListener('click', () => {
             cart.splice(parseInt(btn.dataset.idx), 1);
             saveCart(); renderCart(); updateBadge();
-            showToast('Item removed from cart.', 'info');
+            showToast('কার্ট থেকে সরিয়ে ফেলা হয়েছে।', 'info');
         });
     });
 }
@@ -261,12 +262,12 @@ function initCartDrawer() {
 // ══════════════════════════════════════════════════════
 // ADD TO CART
 // ══════════════════════════════════════════════════════
-function addToCart(id, name, price, image, btn) {
+function addToCart(id, name, price, image, btn, variant) {
     const formattedPrice = `৳${price}`;
-    const existing = cart.find(i => i.id === id);
-    if (existing) { existing.qty++; } else { cart.push({ id, name, price: formattedPrice, image, qty: 1 }); }
+    const existing = cart.find(i => i.id === id && (i.variant || '') === (variant || ''));
+    if (existing) { existing.qty++; } else { cart.push({ id, name, price: formattedPrice, image, qty: 1, variant: variant || '' }); }
     saveCart(); updateBadge(); renderCart();
-    showToast(`<strong>${name}</strong> added to cart.`, 'cart');
+    showToast(`<strong>${name}</strong> কার্টে যোগ হয়েছে।`, 'cart');
 
     // Button animation
     if (btn) {
@@ -298,17 +299,26 @@ function addToCart(id, name, price, image, btn) {
 // Expose to inline onclick handlers
 window.addToCart = addToCart;
 
-function buyNow(id, name, price, image) {
+function buyNow(id, name, price, image, variant) {
     const formattedPrice = `৳${price}`;
-    const existing = cart.find(i => i.id === id);
+    const existing = cart.find(i => i.id === id && (i.variant || '') === (variant || ''));
     if (!existing) {
-        cart.push({ id, name, price: formattedPrice, image, qty: 1 });
+        cart.push({ id, name, price: formattedPrice, image, qty: 1, variant: variant || '' });
         saveCart();
         updateBadge();
     }
     window.location.href = '/checkout';
 }
 window.buyNow = buyNow;
+
+// Guest direct order: cart = exactly this one item, straight to checkout
+function directOrder(id, name, price, image, variant) {
+    cart = [{ id, name, price: `৳${price}`, image, qty: 1, variant: variant || '' }];
+    saveCart();
+    updateBadge();
+    window.location.href = '/checkout';
+}
+window.directOrder = directOrder;
 
 // ══════════════════════════════════════════════════════
 // WISHLIST
@@ -321,11 +331,11 @@ function toggleWishlist(id, btn) {
     if (idx === -1) {
         wishlist.push(id);
         btn.classList.add('active');
-        showToast('Added to wishlist!', 'success');
+        showToast('পছন্দের তালিকায় যোগ হয়েছে!', 'success');
     } else {
         wishlist.splice(idx, 1);
         btn.classList.remove('active');
-        showToast('Removed from wishlist.', 'info');
+        showToast('পছন্দের তালিকা থেকে সরিয়ে ফেলা হয়েছে।', 'info');
     }
     localStorage.setItem(WISH_KEY, JSON.stringify(wishlist));
     btn.classList.add('pop');
@@ -388,17 +398,21 @@ function initInfiniteScroll() {
 
                 const oosBadge = p.stock <= 0 ? `
                     <div class="oos-badge">
-                        Out of Stock
+                        স্টক শেষ
                     </div>` : '';
-                const quickActionsHtml = p.stock > 0 ? `
+                const quickActionsHtml = p.stock > 0 ? (window.AMAR_AUTH ? `
                                 <button class="add-to-cart-btn" onclick="event.preventDefault();addToCart('${p.id}','${p.name}','${p.price}','${p.image}',this)">
                                     <i class="fa-solid fa-cart-shopping"></i>
-                                    Add to Cart
-                                </button>`
+                                    কার্টে যোগ করুন
+                                </button>` : `
+                                <button class="add-to-cart-btn direct-order-btn" onclick="event.preventDefault();directOrder('${p.id}','${p.name}','${p.price}','${p.image}')">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    সরাসরি অর্ডার করুন
+                                </button>`)
                             : `
                                 <button class="out-of-stock-btn" disabled>
                                     <i class="fa-solid fa-circle-xmark"></i>
-                                    Out of Stock
+                                    স্টক শেষ
                                 </button>`;
 
                 div.innerHTML = `
@@ -423,7 +437,7 @@ function initInfiniteScroll() {
                                </p>`
                             : `<p class="product-price"><span class="price-new">৳${p.price}</span></p>`}
                         <a href="/product/${p.id}" class="view-details-btn">
-                            View Details
+                            বিস্তারিত দেখুন
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>`;
@@ -466,7 +480,7 @@ function initQuickView() {
     window.openQuickView = function(id, name, price, img, desc, link) {
         qs('#qv-title').textContent = name;
         qs('#qv-price').textContent = `৳${price}`;
-        qs('#qv-desc').textContent = desc || "Experience the pinnacle of luxury. Hand-crafted and strictly limited edition.";
+        qs('#qv-desc').textContent = desc || "প্রিমিয়াম মানের প্রোডাক্ট — বিস্তারিত জানতে প্রোডাক্ট পেজে যান।";
         qs('#qv-img').src = img;
         qs('#qv-link').href = link;
         
@@ -477,6 +491,7 @@ function initQuickView() {
 
         const addBtn = qs('#qv-add-btn');
         const buyBtn = qs('#qv-buy-btn');
+        const directBtn = qs('#qv-direct-btn');
 
         if (addBtn) {
             addBtn.onclick = function(e) {
@@ -488,6 +503,12 @@ function initQuickView() {
             buyBtn.onclick = function(e) {
                 e.preventDefault();
                 buyNow(id, name, price, cleanImage);
+            };
+        }
+        if (directBtn) {
+            directBtn.onclick = function(e) {
+                e.preventDefault();
+                directOrder(id, name, price, cleanImage);
             };
         }
         

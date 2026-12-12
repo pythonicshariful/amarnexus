@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 {# ── SEO Metadata ─────────────────────────────────────────────────────── #}
-{% block title %}Frequently Asked Questions | Amarnexus Fashion{% endblock %}
-{% block meta_description %}Find answers to frequently asked questions about Amarnexus's premium luxury fashion, delivery, returns, and orders in Bangladesh.{% endblock %}
-{% block meta_keywords %}Amarnexus FAQ, luxury fashion FAQ Bangladesh, delivery information, returns policy, order support, Amarnexus customer service{% endblock %}
+{% block title %}সাধারণ জিজ্ঞাসা | amarnexus ফ্যাশন{% endblock %}
+{% block meta_description %}বাংলাদেশে amarnexus-এর প্রিমিয়াম বিলাসবহুল ফ্যাশন, ডেলিভারি, রিটার্ন ও অর্ডার সম্পর্কে সাধারণ প্রশ্নের উত্তর জানুন।{% endblock %}
+{% block meta_keywords %}amarnexus সাধারণ জিজ্ঞাসা, বাংলাদেশে বিলাসবহুল ফ্যাশন, ডেলিভারির তথ্য, রিটার্ন নীতি, অর্ডার সাপোর্ট, amarnexus গ্রাহক সেবা{% endblock %}
 {% block canonical_url %}https://amarnexus.bd/faq{% endblock %}
 
 {% block og_type %}website{% endblock %}
-{% block og_title %}Frequently Asked Questions | Amarnexus Fashion{% endblock %}
-{% block og_description %}Find answers to frequently asked questions about Amarnexus's premium luxury fashion, delivery, and orders.{% endblock %}
+{% block og_title %}সাধারণ জিজ্ঞাসা | amarnexus ফ্যাশন{% endblock %}
+{% block og_description %}amarnexus-এর প্রিমিয়াম বিলাসবহুল ফ্যাশন, ডেলিভারি ও অর্ডার সম্পর্কে সাধারণ প্রশ্নের উত্তর জানুন।{% endblock %}
 {% block og_url %}https://amarnexus.bd/faq{% endblock %}
 
-{% block tw_title %}Frequently Asked Questions | Amarnexus Fashion{% endblock %}
-{% block tw_description %}Find answers to frequently asked questions about Amarnexus's premium luxury fashion, delivery, and orders.{% endblock %}
+{% block tw_title %}সাধারণ জিজ্ঞাসা | amarnexus ফ্যাশন{% endblock %}
+{% block tw_description %}amarnexus-এর প্রিমিয়াম বিলাসবহুল ফ্যাশন, ডেলিভারি ও অর্ডার সম্পর্কে সাধারণ প্রশ্নের উত্তর জানুন।{% endblock %}
 
 {% block head %}
 <style>
@@ -105,105 +105,105 @@
 
 {% block content %}
 <div class="static-hero">
-    <div class="label">Help Center</div>
-    <h1>Frequently Asked Questions</h1>
-    <p>Everything you need to know about shopping with amarnexus. Can't find the answer? <a href="{{ url_for('shop.contact') }}" style="color:var(--accent);">Contact us</a>.</p>
+    <div class="label">সহায়তা কেন্দ্র</div>
+    <h1>সাধারণ জিজ্ঞাসা</h1>
+    <p>amarnexus থেকে কেনাকাটা সম্পর্কে যা জানা দরকার সব এখানে। উত্তর খুঁজে পাচ্ছেন না? <a href="{{ url_for('shop.contact') }}" style="color:var(--accent);">যোগাযোগ করুন</a>.</p>
 </div>
 
 <section style="background:var(--bg);">
     <div class="faq-wrap">
         <div class="faq-search-wrap">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input class="faq-search" type="text" placeholder="Search questions…" id="faq-search" oninput="filterFAQ(this.value)">
+            <input class="faq-search" type="text" placeholder="প্রশ্ন খুঁজুন…" id="faq-search" oninput="filterFAQ(this.value)">
         </div>
 
         <div class="faq-cats">
-            <button class="faq-cat-btn active" onclick="filterCat(this,'all')">All</button>
-            <button class="faq-cat-btn" onclick="filterCat(this,'orders')">Orders</button>
-            <button class="faq-cat-btn" onclick="filterCat(this,'shipping')">Shipping</button>
-            <button class="faq-cat-btn" onclick="filterCat(this,'returns')">Returns</button>
-            <button class="faq-cat-btn" onclick="filterCat(this,'products')">Products</button>
-            <button class="faq-cat-btn" onclick="filterCat(this,'payment')">Payment</button>
+            <button class="faq-cat-btn active" onclick="filterCat(this,'all')">সব</button>
+            <button class="faq-cat-btn" onclick="filterCat(this,'orders')">অর্ডার</button>
+            <button class="faq-cat-btn" onclick="filterCat(this,'shipping')">ডেলিভারি</button>
+            <button class="faq-cat-btn" onclick="filterCat(this,'returns')">রিটার্ন</button>
+            <button class="faq-cat-btn" onclick="filterCat(this,'products')">পণ্য</button>
+            <button class="faq-cat-btn" onclick="filterCat(this,'payment')">পেমেন্ট</button>
         </div>
 
         <div id="faq-container">
             <!-- Orders -->
             <div class="faq-group" data-cat="orders">
-                <div class="faq-group-title">Orders</div>
-                <div class="faq-item" data-q="how do i place an order">
-                    <button class="faq-question" onclick="toggleFaq(this)">How do I place an order?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
-                    <div class="faq-answer"><p>Browse any product and click "Order Now" or add it to your cart and proceed to checkout. You can checkout as a guest (no account needed) by providing your name, phone, and address. Payment is Cash on Delivery.</p></div>
+                <div class="faq-group-title">অর্ডার</div>
+                <div class="faq-item" data-q="কীভাবে অর্ডার করব">
+                    <button class="faq-question" onclick="toggleFaq(this)">কীভাবে অর্ডার করব?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
+                    <div class="faq-answer"><p>যেকোনো পণ্য দেখে “এখনই অর্ডার করুন” বোতামে ক্লিক করুন, অথবা কার্টে যোগ করে চেকআউটে যান। নাম, ফোন ও ঠিকানা দিয়ে অতিথি হিসেবেও (অ্যাকাউন্ট ছাড়াই) অর্ডার করতে পারবেন। পেমেন্ট ক্যাশ অন ডেলিভারিতে।</p></div>
                 </div>
-                <div class="faq-item" data-q="can i cancel or modify my order">
-                    <button class="faq-question" onclick="toggleFaq(this)">Can I cancel or modify my order?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
-                    <div class="faq-answer"><p>Orders can be cancelled or modified within 1 hour of placement. Please contact us immediately via phone or email. After the order is dispatched, cancellations are no longer possible.</p></div>
+                <div class="faq-item" data-q="অর্ডার বাতিল বা পরিবর্তন করতে পারি কি">
+                    <button class="faq-question" onclick="toggleFaq(this)">আমি কি অর্ডার বাতিল বা পরিবর্তন করতে পারি?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
+                    <div class="faq-answer"><p>অর্ডার দেওয়ার 1 ঘণ্টার মধ্যে তা বাতিল বা পরিবর্তন করা যায়। অনুগ্রহ করে ফোন বা ইমেইলে সঙ্গে সঙ্গে আমাদের সঙ্গে যোগাযোগ করুন। অর্ডার পাঠিয়ে দেওয়ার পর আর বাতিল করা সম্ভব নয়।</p></div>
                 </div>
-                <div class="faq-item" data-q="how do i track my order">
-                    <button class="faq-question" onclick="toggleFaq(this)">How do I track my order?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
-                    <div class="faq-answer"><p>Once your order is confirmed, our team will contact you via phone to arrange delivery. Registered users can also track order status from their account dashboard.</p></div>
+                <div class="faq-item" data-q="অর্ডার কীভাবে ট্র্যাক করব">
+                    <button class="faq-question" onclick="toggleFaq(this)">আমার অর্ডার কীভাবে ট্র্যাক করব?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
+                    <div class="faq-answer"><p>অর্ডার নিশ্চিত হলে ডেলিভারির ব্যবস্থা করতে আমাদের টিম ফোনে আপনার সঙ্গে যোগাযোগ করবে। নিবন্ধিত ব্যবহারকারীরা তাঁদের অ্যাকাউন্ট ড্যাশবোর্ড থেকেও অর্ডারের অবস্থা দেখতে পারবেন।</p></div>
                 </div>
             </div>
 
             <!-- Shipping -->
             <div class="faq-group" data-cat="shipping">
-                <div class="faq-group-title">Shipping</div>
-                <div class="faq-item" data-q="what areas do you deliver to">
-                    <button class="faq-question" onclick="toggleFaq(this)">What areas do you deliver to?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
-                    <div class="faq-answer"><p>We currently deliver across all divisions in Bangladesh — Dhaka, Chattogram, Sylhet, Rajshahi, Khulna, Barishal, Mymensingh, and Rangpur.</p></div>
+                <div class="faq-group-title">ডেলিভারি</div>
+                <div class="faq-item" data-q="কোন এলাকায় ডেলিভারি দেন">
+                    <button class="faq-question" onclick="toggleFaq(this)">কোন কোন এলাকায় ডেলিভারি দেন?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
+                    <div class="faq-answer"><p>আমরা বর্তমানে বাংলাদেশের সব বিভাগে ডেলিভারি দিই — ঢাকা, চট্টগ্রাম, সিলেট, রাজশাহী, খুলনা, বরিশাল, ময়মনসিংহ ও রংপুর।</p></div>
                 </div>
-                <div class="faq-item" data-q="how long does delivery take">
-                    <button class="faq-question" onclick="toggleFaq(this)">How long does delivery take?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
-                    <div class="faq-answer"><p>Inside Dhaka: 1–2 business days. Outside Dhaka: 3–5 business days. During sale periods, delivery may take slightly longer.</p></div>
+                <div class="faq-item" data-q="ডেলিভারি পেতে কত সময় লাগে">
+                    <button class="faq-question" onclick="toggleFaq(this)">ডেলিভারি পেতে কত সময় লাগে?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
+                    <div class="faq-answer"><p>ঢাকার ভিতরে: 1–2 কর্মদিবস। ঢাকার বাইরে: 3–5 কর্মদিবস। সেলের সময় ডেলিভারিতে কিছুটা বেশি সময় লাগতে পারে।</p></div>
                 </div>
-                <div class="faq-item" data-q="is shipping free">
-                    <button class="faq-question" onclick="toggleFaq(this)">Is shipping free?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
-                    <div class="faq-answer"><p>Yes! Orders over ৳2000 qualify for free shipping. Orders below that threshold have a flat ৳80 delivery charge for Dhaka and ৳120 outside Dhaka.</p></div>
+                <div class="faq-item" data-q="ডেলিভারি কি ফ্রি">
+                    <button class="faq-question" onclick="toggleFaq(this)">ডেলিভারি কি ফ্রি?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
+                    <div class="faq-answer"><p>হ্যাঁ! ৳2000-এর বেশি অর্ডারে ডেলিভারি ফ্রি। এর কম অর্ডারে ঢাকায় নির্দিষ্ট ৳80 এবং ঢাকার বাইরে ৳120 ডেলিভারি চার্জ প্রযোজ্য।</p></div>
                 </div>
             </div>
 
             <!-- Returns -->
             <div class="faq-group" data-cat="returns">
-                <div class="faq-group-title">Returns & Exchanges</div>
-                <div class="faq-item" data-q="what is your return policy">
-                    <button class="faq-question" onclick="toggleFaq(this)">What is your return policy?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
-                    <div class="faq-answer"><p>We accept returns within 7 days of delivery. Items must be unworn, unwashed, and in original packaging with tags attached. Sale items are final and non-returnable.</p></div>
+                <div class="faq-group-title">রিটার্ন ও এক্সচেঞ্জ</div>
+                <div class="faq-item" data-q="রিটার্ন নীতি কী">
+                    <button class="faq-question" onclick="toggleFaq(this)">আপনাদের রিটার্ন নীতি কী?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
+                    <div class="faq-answer"><p>ডেলিভারির 7 দিনের মধ্যে রিটার্ন গ্রহণ করা হয়। পণ্য অব্যবহৃত, ধোয়া নয় এবং ট্যাগসহ আসল প্যাকেজিংয়ে থাকতে হবে। সেলের পণ্য চূড়ান্ত বিক্রয়, রিটার্নযোগ্য নয়।</p></div>
                 </div>
-                <div class="faq-item" data-q="how do i exchange an item for a different size">
-                    <button class="faq-question" onclick="toggleFaq(this)">How do I exchange for a different size?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
-                    <div class="faq-answer"><p>Contact our support team via email or phone with your order details and the size you need. We'll arrange a pickup and send the replacement within 3–5 days, subject to stock availability.</p></div>
+                <div class="faq-item" data-q="ভিন্ন সাইজের জন্য এক্সচেঞ্জ কীভাবে করব">
+                    <button class="faq-question" onclick="toggleFaq(this)">ভিন্ন সাইজের জন্য কীভাবে এক্সচেঞ্জ করব?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
+                    <div class="faq-answer"><p>আপনার অর্ডারের তথ্য ও প্রয়োজনীয় সাইজ জানিয়ে ইমেইল বা ফোনে আমাদের সাপোর্ট টিমের সঙ্গে যোগাযোগ করুন। স্টক থাকা সাপেক্ষে আমরা পণ্য সংগ্রহ করে 3–5 দিনের মধ্যে বদলি পণ্য পাঠিয়ে দেব।</p></div>
                 </div>
             </div>
 
             <!-- Products -->
             <div class="faq-group" data-cat="products">
-                <div class="faq-group-title">Products</div>
-                <div class="faq-item" data-q="how do i find my correct size">
-                    <button class="faq-question" onclick="toggleFaq(this)">How do I find my correct size?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
-                    <div class="faq-answer"><p>Check our detailed <a href="{{ url_for('shop.size_guide') }}" style="color:var(--accent);">Size Guide</a> which includes measurements for all categories. When in doubt, size up or reach out to our team for personalised advice.</p></div>
+                <div class="faq-group-title">পণ্য</div>
+                <div class="faq-item" data-q="সঠিক সাইজ কীভাবে বুঝব">
+                    <button class="faq-question" onclick="toggleFaq(this)">আমার সঠিক সাইজ কীভাবে বুঝব?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
+                    <div class="faq-answer"><p>আমাদের বিস্তারিত <a href="{{ url_for('shop.size_guide') }}" style="color:var(--accent);">সাইজ গাইড</a> দেখুন, যেখানে সব ক্যাটাগরির মাপ দেওয়া আছে। সন্দেহ থাকলে এক সাইজ বড় নিন অথবা ব্যক্তিগত পরামর্শের জন্য আমাদের টিমের সঙ্গে যোগাযোগ করুন।</p></div>
                 </div>
-                <div class="faq-item" data-q="are the colours accurate">
-                    <button class="faq-question" onclick="toggleFaq(this)">Are the colours accurate in photos?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
-                    <div class="faq-answer"><p>We strive for accuracy, but slight variations may occur due to monitor calibration and lighting conditions during the photoshoot. If you're unsure, feel free to ask us for additional photos.</p></div>
+                <div class="faq-item" data-q="ছবিতে রং কি সঠিক">
+                    <button class="faq-question" onclick="toggleFaq(this)">ছবিতে রং কি সঠিক দেখায়?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
+                    <div class="faq-answer"><p>আমরা সঠিক রং দেখানোর চেষ্টা করি, তবে মনিটরের সেটিং ও ফটোশুটের আলোর কারণে সামান্য পার্থক্য হতে পারে। নিশ্চিত না হলে অতিরিক্ত ছবির জন্য আমাদের বলতে পারেন।</p></div>
                 </div>
             </div>
 
             <!-- Payment -->
             <div class="faq-group" data-cat="payment">
-                <div class="faq-group-title">Payment</div>
-                <div class="faq-item" data-q="what payment methods are accepted">
-                    <button class="faq-question" onclick="toggleFaq(this)">What payment methods are accepted?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
-                    <div class="faq-answer"><p>Currently we accept Cash on Delivery (COD) only. Online payment options (bKash, Nagad, card) are coming soon.</p></div>
+                <div class="faq-group-title">পেমেন্ট</div>
+                <div class="faq-item" data-q="কোন পেমেন্ট পদ্ধতি গ্রহণ করা হয়">
+                    <button class="faq-question" onclick="toggleFaq(this)">কোন কোন পেমেন্ট পদ্ধতি গ্রহণ করা হয়?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
+                    <div class="faq-answer"><p>বর্তমানে শুধু ক্যাশ অন ডেলিভারি গ্রহণ করা হয়। অনলাইন পেমেন্টের সুবিধা (বিকাশ, নগদ, কার্ড) শীঘ্রই আসছে।</p></div>
                 </div>
-                <div class="faq-item" data-q="do i pay upfront or on delivery">
-                    <button class="faq-question" onclick="toggleFaq(this)">Do I pay upfront or on delivery?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
-                    <div class="faq-answer"><p>You pay only when your order arrives at your door. No advance payment is required.</p></div>
+                <div class="faq-item" data-q="আগেই পেমেন্ট নাকি ডেলিভারির সময়">
+                    <button class="faq-question" onclick="toggleFaq(this)">আগেই পেমেন্ট করতে হবে, নাকি ডেলিভারির সময়?<div class="faq-icon"><i class="fa-solid fa-plus"></i></div></button>
+                    <div class="faq-answer"><p>পণ্য আপনার দরজায় পৌঁছালেই কেবল পেমেন্ট করবেন। আগাম কোনো পেমেন্টের প্রয়োজন নেই।</p></div>
                 </div>
             </div>
         </div>
 
         <div style="text-align:center; padding: 3rem 0 0; border-top: 1px solid var(--border); margin-top: 1rem;">
-            <p style="color:var(--text-secondary); font-size:.9rem; margin-bottom:1.2rem;">Still have questions?</p>
-            <a href="{{ url_for('shop.contact') }}" class="btn" style="display:inline-block; padding:.9rem 2.4rem;">Contact Our Team</a>
+            <p style="color:var(--text-secondary); font-size:.9rem; margin-bottom:1.2rem;">আরও প্রশ্ন আছে?</p>
+            <a href="{{ url_for('shop.contact') }}" class="btn" style="display:inline-block; padding:.9rem 2.4rem;">আমাদের টিমের সঙ্গে যোগাযোগ করুন</a>
         </div>
     </div>
 </section>

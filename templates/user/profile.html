@@ -2,13 +2,13 @@
 
 {% block account_content %}
 <div class="dashboard-header">
-    <h1 class="dashboard-title">Profile Details</h1>
-    <p class="dashboard-subtitle">Update your personal account credentials and security details.</p>
+    <h1 class="dashboard-title">প্রোফাইলের বিবরণ</h1>
+    <p class="dashboard-subtitle">আপনার ব্যক্তিগত অ্যাকাউন্টের তথ্য ও নিরাপত্তা বিবরণ আপডেট করুন।</p>
 </div>
 
 <div class="profile-card">
     <div class="profile-card-header">
-        <h2 class="profile-card-title">Personal Information</h2>
+        <h2 class="profile-card-title">ব্যক্তিগত তথ্য</h2>
     </div>
 
     <form action="{{ url_for('user.profile') }}" method="POST">
@@ -16,76 +16,76 @@
         
         <div class="form-grid">
             <div class="form-group">
-                <label class="form-label" for="full_name">Full Name</label>
+                <label class="form-label" for="full_name">পুরো নাম</label>
                 <input type="text" id="full_name" name="full_name" class="form-input" 
-                       value="{{ current_user.full_name or '' }}" placeholder="Enter your full name" required>
+                       value="{{ current_user.full_name or '' }}" placeholder="আপনার পুরো নাম লিখুন" required>
             </div>
 
             <div class="form-group">
-                <label class="form-label" for="username">Username</label>
+                <label class="form-label" for="username">ইউজারনেম</label>
                 <input type="text" id="username" class="form-input" 
                        value="{{ current_user.username or '' }}" disabled>
-                <small style="color: var(--text-3); font-size: 0.78rem;">Username cannot be modified.</small>
+                <small style="color: var(--text-3); font-size: 0.78rem;">ইউজারনেম পরিবর্তন করা যাবে না।</small>
             </div>
 
             <div class="form-group">
-                <label class="form-label" for="email">Email Address</label>
+                <label class="form-label" for="email">ইমেইল ঠিকানা</label>
                 <input type="email" id="email" class="form-input" 
                        value="{{ current_user.email or '' }}" disabled>
-                <small style="color: var(--text-3); font-size: 0.78rem;">Email address cannot be modified.</small>
+                <small style="color: var(--text-3); font-size: 0.78rem;">ইমেইল ঠিকানা পরিবর্তন করা যাবে না।</small>
             </div>
 
             <div class="form-group">
-                <label class="form-label" for="phone">Primary Mobile Number</label>
+                <label class="form-label" for="phone">প্রধান মোবাইল নম্বর</label>
                 {% if current_user.phone %}
                     <input type="tel" id="phone" class="form-input" 
                            value="{{ current_user.phone }}" disabled>
-                    <small style="color: var(--text-3); font-size: 0.78rem;">Primary number is verified and locked.</small>
+                    <small style="color: var(--text-3); font-size: 0.78rem;">প্রধান নম্বরটি যাচাই করা ও লক করা আছে।</small>
                 {% else %}
                     <input type="tel" id="phone" name="phone" class="form-input" 
-                           placeholder="e.g. 01XXXXXXXXX">
-                    <small style="color: var(--text-3); font-size: 0.78rem;">Optional. Add your mobile number. Once saved, it cannot be modified.</small>
+                           placeholder="যেমন: 01XXXXXXXXX">
+                    <small style="color: var(--text-3); font-size: 0.78rem;">ঐচ্ছিক। আপনার মোবাইল নম্বর যোগ করুন। একবার সংরক্ষণ করলে তা পরিবর্তন করা যাবে না।</small>
                 {% endif %}
             </div>
 
             <div class="form-group">
-                <label class="form-label" for="alt_phone">Alternative Phone Number</label>
+                <label class="form-label" for="alt_phone">বিকল্প ফোন নম্বর</label>
                 <input type="tel" id="alt_phone" name="alt_phone" class="form-input" 
-                       value="{{ current_user.alt_phone or '' }}" placeholder="e.g. 017XXXXXXXX">
+                       value="{{ current_user.alt_phone or '' }}" placeholder="যেমন: 017XXXXXXXX">
             </div>
 
             <div class="form-group">
-                <label class="form-label" for="date_of_birth">Date of Birth</label>
+                <label class="form-label" for="date_of_birth">জন্মতারিখ</label>
                 <input type="date" id="date_of_birth" name="date_of_birth" class="form-input" 
                        value="{{ current_user.date_of_birth.strftime('%Y-%m-%d') if current_user.date_of_birth else '' }}">
             </div>
 
             <div class="form-group">
-                <label class="form-label" for="gender">Gender</label>
+                <label class="form-label" for="gender">লিঙ্গ</label>
                 <select id="gender" name="gender" class="form-select">
-                    <option value="" {% if not current_user.gender %}selected{% endif %}>Select Gender</option>
-                    <option value="male" {% if current_user.gender == 'male' %}selected{% endif %}>Male</option>
-                    <option value="female" {% if current_user.gender == 'female' %}selected{% endif %}>Female</option>
-                    <option value="other" {% if current_user.gender == 'other' %}selected{% endif %}>Other</option>
-                    <option value="prefer_not" {% if current_user.gender == 'prefer_not' %}selected{% endif %}>Prefer not to say</option>
+                    <option value="" {% if not current_user.gender %}selected{% endif %}>লিঙ্গ নির্বাচন করুন</option>
+                    <option value="male" {% if current_user.gender == 'male' %}selected{% endif %}>পুরুষ</option>
+                    <option value="female" {% if current_user.gender == 'female' %}selected{% endif %}>মহিলা</option>
+                    <option value="other" {% if current_user.gender == 'other' %}selected{% endif %}>অন্যান্য</option>
+                    <option value="prefer_not" {% if current_user.gender == 'prefer_not' %}selected{% endif %}>বলতে চাই না</option>
                 </select>
             </div>
 
             <div class="form-group">
-                <label class="form-label">Google Account Connection</label>
+                <label class="form-label">Google অ্যাকাউন্ট সংযোগ</label>
                 <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem; background: var(--surface-2); border-radius: var(--r); border: 1px solid var(--border);">
                     <i class="fa-brands fa-google" style="color: #4285F4; font-size: 1.1rem;"></i>
                     {% if current_user.social_provider == 'google' %}
-                        <span style="font-size: 0.9rem; color: var(--success); font-weight: 500;">Connected</span>
+                        <span style="font-size: 0.9rem; color: var(--success); font-weight: 500;">সংযুক্ত</span>
                     {% else %}
-                        <span style="font-size: 0.9rem; color: var(--text-2);">Not Linked</span>
+                        <span style="font-size: 0.9rem; color: var(--text-2);">সংযুক্ত নয়</span>
                     {% endif %}
                 </div>
             </div>
         </div>
 
         <div class="btn-group">
-            <button type="submit" class="btn btn-fill" style="padding: 0.75rem 2rem;">Save Changes</button>
+            <button type="submit" class="btn btn-fill" style="padding: 0.75rem 2rem;">পরিবর্তন সংরক্ষণ করুন</button>
         </div>
     </form>
 </div>

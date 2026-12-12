@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="bn" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}amarnexus | Premium Luxury{% endblock %}</title>
-    <meta name="description" content="amarnexus — The pinnacle of modern luxury fashion.">
+    <title>{% block title %}amarnexus | প্রিমিয়াম ফ্যাশন ও লাইফস্টাইল{% endblock %}</title>
+    <meta name="description" content="amarnexus — প্রিমিয়াম ফ্যাশন ও লাইফস্টাইল প্রোডাক্ট, সারা বাংলাদেশে হোম ডেলিভারি।">
+    <meta property="og:locale" content="bn_BD">
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/favicon-32.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <!-- Dynamic Captcha Scripts -->
     {% if site_settings and site_settings.get('captcha_enabled', 'true') == 'true' %}
@@ -23,9 +25,10 @@
     {% else %}
       <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     {% endif %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=20260712b">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui.css') }}?v=20260712b">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}?v=20260712b">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=20261212bn">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui.css') }}?v=20261212bn">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}?v=20261212bn">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}?v=20261212bn">
     {% if site_settings and site_settings.get('google_analytics_id') %}
     <!-- Google Analytics (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ site_settings.get('google_analytics_id') }}"></script>
@@ -65,30 +68,30 @@
     <header class="{% block header_class %}{% endblock %}">
         <div class="logo">
             <a href="{{ url_for('shop.index') }}" class="logo-link">
-                <img src="{{ url_for('static', filename='images/logo.webp') }}" alt="Amarnexus Logo" class="logo-img">
+                <img src="{{ url_for('static', filename='images/logo.webp') }}" alt="amarnexus লোগো" class="logo-img">
                 <span class="logo-text">amarnexus</span>
             </a>
         </div>
 
         <nav class="nav-links">
-            <a href="{{ url_for('shop.index') }}">Home</a>
-            <a href="{{ url_for('shop.category', cat_id='men') }}">Men</a>
-            <a href="{{ url_for('shop.category', cat_id='women') }}">Women</a>
-            <a href="{{ url_for('shop.category', cat_id='accessories') }}">Accessories</a>
-            <a href="{{ url_for('shop.contact') }}">Contact</a>
+            <a href="{{ url_for('shop.index') }}">হোম</a>
+            <a href="{{ url_for('shop.category', cat_id='men') }}">পুরুষ</a>
+            <a href="{{ url_for('shop.category', cat_id='women') }}">মহিলা</a>
+            <a href="{{ url_for('shop.category', cat_id='accessories') }}">এক্সেসরিজ</a>
+            <a href="{{ url_for('shop.contact') }}">যোগাযোগ</a>
             {% if current_user.is_authenticated %}
-            <a href="{{ url_for('auth.logout') }}">Logout</a>
+            <a href="{{ url_for('auth.logout') }}">লগআউট</a>
             {% else %}
-            <a href="{{ url_for('auth.login') }}" style="color:var(--accent);">Login</a>
+            <a href="{{ url_for('auth.login') }}" style="color:var(--accent);">লগইন</a>
             {% endif %}
         </nav>
 
         <div class="header-icons">
             <!-- Search -->
-            <i class="fa-solid fa-magnifying-glass" data-search-open title="Search"></i>
+            <i class="fa-solid fa-magnifying-glass" data-search-open title="খুঁজুন"></i>
 
             <!-- Theme Toggle -->
-            <button class="theme-toggle" id="theme-toggle" title="Toggle theme" aria-label="Toggle dark/light mode">
+            <button class="theme-toggle" id="theme-toggle" title="থিম বদলান" aria-label="ডার্ক/লাইট মোড বদলান">
                 <i class="fa-solid fa-moon dark-icon"></i>
                 <i class="fa-solid fa-sun light-icon"></i>
             </button>
@@ -96,21 +99,23 @@
             <!-- Wishlist -->
             <a href="#"><i class="fa-regular fa-heart"></i></a>
 
-            <!-- Cart -->
+            <!-- Cart (logged-in only; guests order directly) -->
+            {% if current_user.is_authenticated %}
             <div class="cart-wrap">
-                <i class="fa-solid fa-bag-shopping" data-cart-open style="cursor:pointer;" title="Cart"></i>
+                <i class="fa-solid fa-bag-shopping" data-cart-open style="cursor:pointer;" title="কার্ট"></i>
                 <span class="cart-badge" style="display:none;">0</span>
             </div>
+            {% endif %}
 
             <!-- Account -->
             {% if current_user.is_authenticated %}
             {% if current_user.role == 'admin' %}
-            <a href="{{ url_for('admin.dashboard') }}" title="Admin Panel"><i class="fa-solid fa-user-shield"></i></a>
+            <a href="{{ url_for('admin.dashboard') }}" title="অ্যাডমিন প্যানেল"><i class="fa-solid fa-user-shield"></i></a>
             {% else %}
-            <a href="{{ url_for('user.dashboard') }}" title="My Account"><i class="fa-regular fa-user"></i></a>
+            <a href="{{ url_for('user.dashboard') }}" title="আমার অ্যাকাউন্ট"><i class="fa-regular fa-user"></i></a>
             {% endif %}
             {% else %}
-            <a href="{{ url_for('auth.login') }}" title="Sign in"><i class="fa-regular fa-user"></i></a>
+            <a href="{{ url_for('auth.login') }}" title="লগইন করুন"><i class="fa-regular fa-user"></i></a>
             {% endif %}
         </div>
     </header>
@@ -120,17 +125,17 @@
     <div class="search-overlay" id="search-overlay">
         <div class="search-bar-wrap">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" class="search-bar-input" id="search-input" placeholder="Search for products...">
+            <input type="text" class="search-bar-input" id="search-input" placeholder="প্রোডাক্ট খুঁজুন...">
             <button class="search-close" data-search-close><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="search-trending">
-            <h5>Trending Searches</h5>
+            <h5>জনপ্রিয় খোঁজ</h5>
             <div class="trending-tags">
-                <span class="trending-tag">Thobe</span>
-                <span class="trending-tag">Abaya</span>
-                <span class="trending-tag">Panjabi</span>
-                <span class="trending-tag">Perfume</span>
-                <span class="trending-tag">Wallet</span>
+                <span class="trending-tag">থোব</span>
+                <span class="trending-tag">আবায়া</span>
+                <span class="trending-tag">পাঞ্জাবি</span>
+                <span class="trending-tag">পারফিউম</span>
+                <span class="trending-tag">ওয়ালেট</span>
             </div>
         </div>
         <div class="search-results" id="search-results"></div>
@@ -140,47 +145,47 @@
     <div class="cart-overlay" id="cart-overlay"></div>
     <div class="cart-drawer" id="cart-drawer">
         <div class="cart-drawer-head">
-            <h3>Your Cart</h3>
+            <h3>আপনার কার্ট</h3>
             <button class="cart-close-btn" data-cart-close><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="cart-shipping-bar">
-            <p class="cart-shipping-text">Add <span>৳2000</span> more for Free Shipping!</p>
+            <p class="cart-shipping-text">আরও <span>৳2000</span> টাকার কেনাকাটায় ফ্রি ডেলিভারি!</p>
             <div class="cart-shipping-progress">
                 <div class="cart-shipping-fill" style="width:0%;"></div>
             </div>
         </div>
         <div class="cart-items" id="cart-items">
             <div class="cart-empty"><i class="fa-solid fa-bag-shopping"></i>
-                <p>Your cart is empty.</p>
+                <p>আপনার কার্ট খালি।</p>
             </div>
         </div>
         <div class="upsell-section">
-            <h4>You might also like</h4>
+            <h4>আপনার পছন্দ হতে পারে</h4>
             <div class="upsell-track" id="upsell-track">
                 <div class="upsell-card">
-                    <img src="{{ url_for('static', filename='images/product_1.webp') }}" alt="Thobe">
-                    <div class="upsell-name">Platinum Thobe</div>
+                    <img src="{{ url_for('static', filename='images/product_1.webp') }}" alt="থোব">
+                    <div class="upsell-name">প্লাটিনাম থোব</div>
                     <div class="upsell-price">৳450</div>
                 </div>
                 <div class="upsell-card">
-                    <img src="{{ url_for('static', filename='images/product_2.webp') }}" alt="Abaya">
-                    <div class="upsell-name">Silk Abaya</div>
+                    <img src="{{ url_for('static', filename='images/product_2.webp') }}" alt="আবায়া">
+                    <div class="upsell-name">সিল্ক আবায়া</div>
                     <div class="upsell-price">৳620</div>
                 </div>
                 <div class="upsell-card">
-                    <img src="{{ url_for('static', filename='images/product_3.webp') }}" alt="Wallet">
-                    <div class="upsell-name">Leather Wallet</div>
+                    <img src="{{ url_for('static', filename='images/product_3.webp') }}" alt="ওয়ালেট">
+                    <div class="upsell-name">লেদার ওয়ালেট</div>
                     <div class="upsell-price">৳150</div>
                 </div>
             </div>
         </div>
         <div class="cart-footer">
             <div class="cart-subtotal">
-                <span>Subtotal</span>
+                <span>সাবটোটাল</span>
                 <span id="cart-subtotal">৳0.00</span>
             </div>
             <a href="{{ url_for('shop.checkout') }}" class="btn btn-fill"
-                style="width:100%;justify-content:center;">Proceed to Checkout</a>
+                style="width:100%;justify-content:center;">অর্ডার সম্পন্ন করুন</a>
         </div>
     </div>
 
@@ -204,14 +209,14 @@
             <div class="footer-newsletter">
                 <h3
                     style="font-family:var(--font-h); font-weight:400; font-size:1.8rem; margin-bottom:0.5rem; letter-spacing:0.05em;">
-                    Join the Inner Circle</h3>
-                <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1.5rem;">Subscribe to receive
-                    updates, access to exclusive deals, and more.</p>
+                    আমাদের সাথে যুক্ত হোন</h3>
+                <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1.5rem;">নতুন প্রোডাক্ট, বিশেষ অফার আর আপডেট
+                    সবার আগে পেতে সাবস্ক্রাইব করুন।</p>
                 <form id="newsletter-form" onsubmit="subscribeEmail(event)"
                     style="display:flex; gap:0.5rem; max-width:400px;">
-                    <input type="email" id="nl-email" placeholder="Enter your email address" required
+                    <input type="email" id="nl-email" placeholder="আপনার ইমেইল ঠিকানা লিখুন" required
                         style="flex:1; padding:0.8rem 1rem; border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:var(--r); outline:none;">
-                    <button type="submit" class="newsletter-btn btn" style="padding:0.8rem 1.5rem;">Subscribe</button>
+                    <button type="submit" class="newsletter-btn btn" style="padding:0.8rem 1.5rem;">সাবস্ক্রাইব করুন</button>
                 </form>
             </div>
         </div>
@@ -219,7 +224,7 @@
         <!-- ─── Our Sales Partners ─────────────────────── -->
         {% if active_partners %}
         <div class="footer-partners">
-            <h4 class="partners-title">Our Sales Partners</h4>
+            <h4 class="partners-title">আমাদের সেলস পার্টনার</h4>
 
             <div class="partners-marquee-container">
                 <!-- Row 1: Scrolling Left to Right -->
@@ -275,8 +280,8 @@
                     <span
                         style="font-family:'Century Gothic',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:.12em;color:var(--text);">amarnexus</span>
                 </div>
-                <p style="color:var(--text-secondary);font-size:0.85rem;line-height:1.6;">Defining modern luxury through
-                    exceptional craftsmanship and timeless design for the discerning individual.</p>
+                <p style="color:var(--text-secondary);font-size:0.85rem;line-height:1.6;">প্রিমিয়াম মানের ফ্যাশন ও লাইফস্টাইল প্রোডাক্ট
+                    সারা বাংলাদেশে পৌঁছে দিচ্ছে amarnexus — ক্যাশ অন ডেলিভারি সুবিধাসহ।</p>
                 <div class="footer-socials" style="display:flex;gap:1.2rem;margin-top:1.5rem;">
                     {% if site_settings.get('social_instagram') %}
                     <a href="{{ site_settings.get('social_instagram') }}" target="_blank"><i
@@ -293,34 +298,34 @@
                 </div>
             </div>
             <div class="footer-links">
-                <h4>Shop</h4>
+                <h4>কেনাকাটা</h4>
                 <ul>
-                    <li><a href="{{ url_for('shop.category', cat_id='men') }}">Men</a></li>
-                    <li><a href="{{ url_for('shop.category', cat_id='women') }}">Women</a></li>
-                    <li><a href="{{ url_for('shop.category', cat_id='accessories') }}">Accessories</a></li>
-                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="{{ url_for('shop.category', cat_id='men') }}">পুরুষ</a></li>
+                    <li><a href="{{ url_for('shop.category', cat_id='women') }}">মহিলা</a></li>
+                    <li><a href="{{ url_for('shop.category', cat_id='accessories') }}">এক্সেসরিজ</a></li>
+                    <li><a href="#">নতুন প্রোডাক্ট</a></li>
                 </ul>
             </div>
             <div class="footer-links">
-                <h4>Support</h4>
+                <h4>সহায়তা</h4>
                 <ul>
-                    <li><a href="{{ url_for('shop.contact') }}">Contact Us</a></li>
-                    <li><a href="{{ url_for('shop.faq') }}">FAQ</a></li>
-                    <li><a href="{{ url_for('shop.shipping') }}">Shipping & Returns</a></li>
-                    <li><a href="{{ url_for('shop.size_guide') }}">Size Guide</a></li>
+                    <li><a href="{{ url_for('shop.contact') }}">যোগাযোগ করুন</a></li>
+                    <li><a href="{{ url_for('shop.faq') }}">সাধারণ জিজ্ঞাসা</a></li>
+                    <li><a href="{{ url_for('shop.shipping') }}">ডেলিভারি ও রিটার্ন</a></li>
+                    <li><a href="{{ url_for('shop.size_guide') }}">সাইজ গাইড</a></li>
                 </ul>
             </div>
             <div class="footer-links">
-                <h4>Legal</h4>
+                <h4>নীতিমালা</h4>
                 <ul>
-                    <li><a href="{{ url_for('shop.privacy_policy') }}">Privacy Policy</a></li>
-                    <li><a href="{{ url_for('shop.terms') }}">Terms of Service</a></li>
-                    <li><a href="{{ url_for('shop.cookie_policy') }}">Cookie Policy</a></li>
+                    <li><a href="{{ url_for('shop.privacy_policy') }}">গোপনীয়তা নীতি</a></li>
+                    <li><a href="{{ url_for('shop.terms') }}">সেবার শর্তাবলী</a></li>
+                    <li><a href="{{ url_for('shop.cookie_policy') }}">কুকি নীতি</a></li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 amarnexus. All Rights Reserved.</p>
+            <p>&copy; ২০২৬ amarnexus. সর্বস্বত্ব সংরক্ষিত।</p>
             <div class="payment-methods">
                 <i class="fa-brands fa-cc-visa fa-lg"></i>
                 <i class="fa-brands fa-cc-mastercard fa-lg"></i>
@@ -331,23 +336,25 @@
     <!-- ─── Mobile Bottom Nav ─────────────────────────── -->
     <nav class="mobile-nav">
         <a href="{{ url_for('shop.index') }}" class="mobile-nav-item">
-            <i class="fa-solid fa-house"></i><span>Home</span>
+            <i class="fa-solid fa-house"></i><span>হোম</span>
         </a>
         <a href="{{ url_for('shop.category', cat_id='men') }}" class="mobile-nav-item">
-            <i class="fa-solid fa-layer-group"></i><span>Shop</span>
+            <i class="fa-solid fa-layer-group"></i><span>শপ</span>
         </a>
+        {% if current_user.is_authenticated %}
         <a href="#" class="mobile-nav-item" data-cart-open>
             <i class="fa-solid fa-bag-shopping"></i>
             <span class="m-badge cart-count" style="display:none;">0</span>
-            <span>Cart</span>
+            <span>কার্ট</span>
         </a>
+        {% endif %}
         {% if current_user.is_authenticated %}
         <a href="{{ url_for('user.dashboard') }}" class="mobile-nav-item">
-            <i class="fa-regular fa-user"></i><span>Account</span>
+            <i class="fa-regular fa-user"></i><span>অ্যাকাউন্ট</span>
         </a>
         {% else %}
         <a href="{{ url_for('auth.login') }}" class="mobile-nav-item">
-            <i class="fa-regular fa-user"></i><span>Account</span>
+            <i class="fa-regular fa-user"></i><span>অ্যাকাউন্ট</span>
         </a>
         {% endif %}
     </nav>
@@ -361,7 +368,7 @@
             <button class="modal-close" id="qv-close"><i class="fa-solid fa-xmark"></i></button>
             <div class="qv-content">
                 <div class="qv-image">
-                    <img id="qv-img" src="" alt="Product">
+                    <img id="qv-img" src="" alt="প্রোডাক্ট">
                 </div>
                 <div class="qv-details">
                     <h2 id="qv-title"
@@ -372,21 +379,28 @@
                         style="color:var(--text-secondary); font-size:0.9rem; line-height:1.5; margin-bottom:2rem;"></p>
 
                     <div style="display:flex; gap:1rem; margin-bottom:1rem;">
-                        <button class="btn" id="qv-add-btn" style="flex:1;">Add to Cart</button>
+                        {% if current_user.is_authenticated %}
+                        <button class="btn" id="qv-add-btn" style="flex:1;">কার্টে যোগ করুন</button>
                         <button class="btn btn-accent" id="qv-buy-btn"
-                            style="flex:1; background:var(--accent); color:#000; border:1px solid var(--accent);">Buy
-                            Now</button>
+                            style="flex:1; background:var(--accent); color:#000; border:1px solid var(--accent);">এখনই
+                            কিনুন</button>
+                        {% else %}
+                        <button class="btn btn-accent" id="qv-direct-btn"
+                            style="flex:1; background:var(--accent); color:#000; border:1px solid var(--accent);"><i
+                                class="fa-solid fa-bolt"></i> সরাসরি অর্ডার করুন</button>
+                        {% endif %}
                     </div>
                     <a href="#" id="qv-link"
-                        style="display:block; text-align:center; color:var(--text); text-decoration:underline; font-size:0.85rem;">View
-                        Full Details</a>
+                        style="display:block; text-align:center; color:var(--text); text-decoration:underline; font-size:0.85rem;">বিস্তারিত
+                        দেখুন</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <script src="{{ url_for('static', filename='js/main.js') }}?v=20260712b"></script>
-    <script src="{{ url_for('static', filename='js/ui.js') }}?v=20260712b"></script>
+    <script>window.AMAR_AUTH = {{ 'true' if current_user.is_authenticated else 'false' }};</script>
+    <script src="{{ url_for('static', filename='js/main.js') }}?v=20261212bn"></script>
+    <script src="{{ url_for('static', filename='js/ui.js') }}?v=20261212bn"></script>
     <script>
         async function subscribeEmail(e) {
             e.preventDefault();
@@ -396,7 +410,7 @@
             if (!email) return;
 
             const oldText = btn.innerHTML;
-            btn.textContent = 'Joining…';
+            btn.textContent = 'অপেক্ষা করুন…';
             btn.disabled = true;
 
             try {
@@ -411,14 +425,14 @@
                 const data = await res.json();
                 if (res.ok) {
                     emailInput.value = '';
-                    btn.textContent = 'Subscribed!';
+                    btn.textContent = 'সাবস্ক্রাইব হয়েছে!';
                     btn.style.background = '#4caf50';
                     btn.style.borderColor = '#4caf50';
                     btn.style.color = '#fff';
                     if (window.showToast) {
-                        showToast('Thank you for subscribing!', 'success');
+                        showToast('সাবস্ক্রাইব করার জন্য ধন্যবাদ!', 'success');
                     } else {
-                        alert('Thank you for subscribing!');
+                        alert('সাবস্ক্রাইব করার জন্য ধন্যবাদ!');
                     }
                     setTimeout(() => {
                         btn.innerHTML = oldText;
@@ -429,18 +443,18 @@
                     }, 3000);
                 } else {
                     if (window.showToast) {
-                        showToast(data.error || 'Subscription failed.', 'error');
+                        showToast(data.error || 'সাবস্ক্রাইব করা যায়নি।', 'error');
                     } else {
-                        alert(data.error || 'Subscription failed.');
+                        alert(data.error || 'সাবস্ক্রাইব করা যায়নি।');
                     }
                     btn.innerHTML = oldText;
                     btn.disabled = false;
                 }
             } catch (err) {
                 if (window.showToast) {
-                    showToast('Failed to connect to the server.', 'error');
+                    showToast('সার্ভারে সংযোগ করা যায়নি।', 'error');
                 } else {
-                    alert('Failed to connect to the server.');
+                    alert('সার্ভারে সংযোগ করা যায়নি।');
                 }
                 btn.innerHTML = oldText;
                 btn.disabled = false;
@@ -452,30 +466,30 @@
         <!-- WhatsApp Chat -->
         {% set wa_val = site_settings.get('social_whatsapp', '8801700000000') %}
         {% set wa_url = wa_val if wa_val.startswith('http') else 'https://wa.me/' ~ wa_val %}
-        <a href="{{ wa_url }}" target="_blank" class="floating-chat-btn whatsapp" aria-label="Chat on WhatsApp">
+        <a href="{{ wa_url }}" target="_blank" class="floating-chat-btn whatsapp" aria-label="WhatsApp-এ চ্যাট করুন">
             <i class="fa-brands fa-whatsapp"></i>
-            <span class="chat-tooltip">Chat on WhatsApp</span>
+            <span class="chat-tooltip">WhatsApp-এ চ্যাট করুন</span>
         </a>
         <!-- Messenger Chat -->
         {% set msgr_val = site_settings.get('social_messenger', 'amarnexus') %}
         {% set msgr_url = msgr_val if msgr_val.startswith('http') else 'https://m.me/' ~ msgr_val %}
-        <a href="{{ msgr_url }}" target="_blank" class="floating-chat-btn messenger" aria-label="Chat on Messenger">
+        <a href="{{ msgr_url }}" target="_blank" class="floating-chat-btn messenger" aria-label="Messenger-এ চ্যাট করুন">
             <i class="fa-brands fa-facebook-messenger"></i>
-            <span class="chat-tooltip">Chat on Messenger</span>
+            <span class="chat-tooltip">Messenger-এ চ্যাট করুন</span>
         </a>
         <!-- Amarnexus AI Chat Button -->
-        <button class="floating-chat-btn ai-chat" id="ai-chat-trigger" aria-label="Chat with Amarnexus AI"
+        <button class="floating-chat-btn ai-chat" id="ai-chat-trigger" aria-label="amarnexus চ্যাট"
             style="display:flex; align-items:center; justify-content:center; padding:0; background: var(--surface);">
             <img src="{{ url_for('static', filename='images/logo.webp') }}" alt="AI"
                 style="width:26px; height:26px; object-fit:contain;">
-            <span class="chat-tooltip">Show Chat with Amarnexus Ai</span>
+            <span class="chat-tooltip">চ্যাট করুন</span>
         </button>
     </div>
     <div class="ai-chat-window" id="ai-chat-window">
         <!-- Header -->
         <div class="ai-chat-header premium-chat-header">
-            <span class="chat-title">Talk to Bot</span>
-            <button class="ai-chat-close" id="ai-chat-close" aria-label="Close Chat">
+            <span class="chat-title">amarnexus সাপোর্ট</span>
+            <button class="ai-chat-close" id="ai-chat-close" aria-label="চ্যাট বন্ধ করুন">
                 <i class="fa-solid fa-minus"></i>
             </button>
         </div>
@@ -485,16 +499,16 @@
             <!-- Initial Bot Greeting -->
             <div class="ai-msg-row bot">
                 <div class="ai-msg-avatar">
-                    <img src="{{ url_for('static', filename='images/logo.webp') }}" alt="Bot Logo">
+                    <img src="{{ url_for('static', filename='images/logo.webp') }}" alt="amarnexus">
                 </div>
                 <div class="ai-msg-content">
                     <div class="ai-msg-bubble">
-                        Hello! Welcome to <strong>Amarnexus</strong>. How can I help you today?
+                        আসসালামু আলাইকুম! <strong>amarnexus</strong>-এ স্বাগতম। আজ আপনাকে কীভাবে সাহায্য করতে পারি?
                     </div>
                     <!-- Initial Action Buttons -->
                     <div class="ai-msg-actions" id="initial-actions">
-                        <button class="ai-action-btn" data-action="message">Message</button>
-                        <button class="ai-action-btn" data-action="faq">FAQ</button>
+                        <button class="ai-action-btn" data-action="message">বার্তা পাঠান</button>
+                        <button class="ai-action-btn" data-action="faq">সাধারণ জিজ্ঞাসা</button>
                     </div>
                 </div>
             </div>
@@ -502,8 +516,8 @@
 
         <!-- Input Form -->
         <form class="ai-chat-input-area premium-chat-input" id="ai-chat-form">
-            <input type="text" id="ai-chat-input" placeholder="Type your message..." autocomplete="off" required>
-            <button type="submit" class="ai-chat-send-btn" aria-label="Send Message">
+            <input type="text" id="ai-chat-input" placeholder="আপনার বার্তা লিখুন..." autocomplete="off" required>
+            <button type="submit" class="ai-chat-send-btn" aria-label="বার্তা পাঠান">
                 <i class="fa-solid fa-paper-plane"></i>
             </button>
         </form>
@@ -546,51 +560,51 @@
 
                 if (action === 'message') {
                     chatForm.style.display = 'flex';
-                    appendUserMessage("Message");
+                    appendUserMessage("বার্তা পাঠান");
                     setTimeout(() => {
-                        appendBotMessage("Please type your question below, and I will assist you with product details or other information.");
+                        appendBotMessage("নিচে আপনার প্রশ্নটি লিখুন, প্রোডাক্ট বা অর্ডার সংক্রান্ত যেকোনো তথ্য দিয়ে সাহায্য করছি।");
                         chatInput.focus();
                     }, 300);
                 } else if (action === 'faq') {
-                    appendUserMessage("FAQ");
+                    appendUserMessage("সাধারণ জিজ্ঞাসা");
                     setTimeout(() => {
                         showFaqMenu();
                     }, 300);
                 } else if (action === 'faq_delivery') {
-                    appendUserMessage("What is your delivery charge and time?");
+                    appendUserMessage("ডেলিভারি চার্জ ও সময় কত?");
                     setTimeout(() => {
                         appendBotMessage(
-                            "Within Dhaka: **80 BDT** (2-3 business days).\nOutside Dhaka: **150 BDT** (3-5 business days).\n\nAll deliveries are handled securely by our trusted logistics partners.",
+                            "ঢাকার ভিতরে: **৮০ টাকা** (২-৩ কর্মদিবস)।\nঢাকার বাইরে: **১৫০ টাকা** (৩-৫ কর্মদিবস)।\n\nসব ডেলিভারি আমাদের বিশ্বস্ত কুরিয়ার পার্টনারদের মাধ্যমে নিরাপদে পৌঁছে দেওয়া হয়।",
                             [
-                                { text: "More FAQ", action: "faq" },
-                                { text: "Write Message", action: "message" }
+                                { text: "আরও জিজ্ঞাসা", action: "faq" },
+                                { text: "বার্তা লিখুন", action: "message" }
                             ]
                         );
                     }, 300);
                 } else if (action === 'faq_cod') {
-                    appendUserMessage("Do you offer cash on delivery (COD)?");
+                    appendUserMessage("ক্যাশ অন ডেলিভারি আছে কি?");
                     setTimeout(() => {
                         appendBotMessage(
-                            "Yes, we offer **Cash on Delivery (COD)** nationwide across Bangladesh. You can check the package contents upon delivery before paying the courier.",
+                            "জি, সারা বাংলাদেশে **ক্যাশ অন ডেলিভারি** সুবিধা আছে। ডেলিভারির সময় প্যাকেট দেখে তারপর কুরিয়ারকে টাকা পরিশোধ করতে পারবেন।",
                             [
-                                { text: "More FAQ", action: "faq" },
-                                { text: "Write Message", action: "message" }
+                                { text: "আরও জিজ্ঞাসা", action: "faq" },
+                                { text: "বার্তা লিখুন", action: "message" }
                             ]
                         );
                     }, 300);
                 } else if (action === 'faq_return') {
-                    appendUserMessage("What is your return & exchange policy?");
+                    appendUserMessage("রিটার্ন ও এক্সচেঞ্জ নীতি কী?");
                     setTimeout(() => {
                         appendBotMessage(
-                            "We offer exchange options within **7 days** of delivery. The item must be unused, unwashed, and have all original tags intact. Delivery charges apply for exchange pickup.",
+                            "ডেলিভারির **৭ দিনের** মধ্যে এক্সচেঞ্জ করা যাবে। প্রোডাক্ট অব্যবহৃত থাকতে হবে এবং ট্যাগসহ থাকতে হবে। এক্সচেঞ্জের ক্ষেত্রে ডেলিভারি চার্জ প্রযোজ্য।",
                             [
-                                { text: "More FAQ", action: "faq" },
-                                { text: "Write Message", action: "message" }
+                                { text: "আরও জিজ্ঞাসা", action: "faq" },
+                                { text: "বার্তা লিখুন", action: "message" }
                             ]
                         );
                     }, 300);
                 } else if (action === 'back_menu') {
-                    appendUserMessage("Back to Menu");
+                    appendUserMessage("মূল মেনুতে ফিরুন");
                     setTimeout(() => {
                         showMainMenu();
                     }, 300);
@@ -599,22 +613,22 @@
 
             function showMainMenu() {
                 appendBotMessage(
-                    "Hello! Welcome to **Amarnexus**. How can I help you today?",
+                    "আসসালামু আলাইকুম! **amarnexus**-এ স্বাগতম। আজ আপনাকে কীভাবে সাহায্য করতে পারি?",
                     [
-                        { text: "Message", action: "message" },
-                        { text: "FAQ", action: "faq" }
+                        { text: "বার্তা পাঠান", action: "message" },
+                        { text: "সাধারণ জিজ্ঞাসা", action: "faq" }
                     ]
                 );
             }
 
             function showFaqMenu() {
                 appendBotMessage(
-                    "Here are some frequently asked questions. Click one to see the answer:",
+                    "কিছু সাধারণ জিজ্ঞাসা নিচে দেওয়া হলো। উত্তর দেখতে যেকোনো একটিতে ক্লিক করুন:",
                     [
-                        { text: "Delivery charge & time", action: "faq_delivery" },
-                        { text: "Cash on delivery (COD)", action: "faq_cod" },
-                        { text: "Return & exchange policy", action: "faq_return" },
-                        { text: "Back to Menu", action: "back_menu" }
+                        { text: "ডেলিভারি চার্জ ও সময়", action: "faq_delivery" },
+                        { text: "ক্যাশ অন ডেলিভারি", action: "faq_cod" },
+                        { text: "রিটার্ন ও এক্সচেঞ্জ নীতি", action: "faq_return" },
+                        { text: "মূল মেনুতে ফিরুন", action: "back_menu" }
                     ]
                 );
             }
@@ -656,11 +670,11 @@
                         chatHistory.push({ role: 'user', text: text });
                         chatHistory.push({ role: 'model', text: data.reply });
                     } else {
-                        appendBotMessage(data.error || 'Sorry, I encountered an issue processing your request.');
+                        appendBotMessage(data.error || 'দুঃখিত, আপনার অনুরোধটি প্রসেস করতে সমস্যা হয়েছে।');
                     }
                 } catch (err) {
                     removeMessage(loaderId);
-                    appendBotMessage('Network error. Please check your connection.');
+                    appendBotMessage('নেটওয়ার্ক সমস্যা। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন।');
                 }
             }
 
@@ -684,7 +698,7 @@
                 // Avatar
                 const avatar = document.createElement('div');
                 avatar.className = 'ai-msg-avatar';
-                avatar.innerHTML = `<img src="/static/images/logo.webp" alt="Bot Logo">`;
+                avatar.innerHTML = `<img src="/static/images/logo.webp" alt="amarnexus">`;
                 msgDiv.appendChild(avatar);
 
                 // Content container
@@ -735,7 +749,7 @@
 
                 const avatar = document.createElement('div');
                 avatar.className = 'ai-msg-avatar';
-                avatar.innerHTML = `<img src="/static/images/logo.webp" alt="Bot Logo">`;
+                avatar.innerHTML = `<img src="/static/images/logo.webp" alt="amarnexus">`;
                 msgDiv.appendChild(avatar);
 
                 const bubble = document.createElement('div');

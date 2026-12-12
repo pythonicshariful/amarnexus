@@ -1,17 +1,17 @@
 {% extends "base.html" %}
-{% block title %}Login | amarnexus{% endblock %}
+{% block title %}লগইন | amarnexus{% endblock %}
 
 {% block content %}
 <div class="auth-page">
     <div class="auth-card reveal">
         <div class="auth-logo"><a href="/" style="display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;"><img src="/static/images/logo.webp" alt="amarnexus" style="height:32px;width:auto;"><span style="font-family:Century Gothic,sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:.12em;color:var(--accent);">amarnexus</span></a></div>
-        <h1 class="auth-title">Welcome Back</h1>
-        <p class="auth-subtitle">Sign in to your account</p>
+        <h1 class="auth-title">আবার স্বাগতম</h1>
+        <p class="auth-subtitle">আপনার অ্যাকাউন্টে লগইন করুন</p>
 
         <!-- Tab switcher -->
         <div class="auth-tabs">
-            <button class="auth-tab active" data-tab="otp">OTP Login</button>
-            <button class="auth-tab" data-tab="password">Password</button>
+            <button class="auth-tab active" data-tab="otp">ওটিপি লগইন</button>
+            <button class="auth-tab" data-tab="password">পাসওয়ার্ড</button>
         </div>
 
         <!-- OTP Login -->
@@ -19,12 +19,12 @@
             <form action="{{ url_for('auth.login_send_otp') }}" method="POST">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="form-group">
-                    <label>Email Address</label>
+                    <label>ইমেইল ঠিকানা</label>
                     <input type="email" name="email" class="form-control"
                            placeholder="you@example.com" required>
                 </div>
                 <label style="display:flex;align-items:center;gap:.5rem;color:var(--text-secondary);font-size:.85rem;margin-bottom:1.5rem;">
-                    <input type="checkbox" name="remember" value="1"> Remember me for 30 days
+                    <input type="checkbox" name="remember" value="1"> ৩০ দিনের জন্য আমাকে মনে রাখুন
                 </label>
                 {% if (not site_settings) or (site_settings.get('captcha_enabled', 'true') == 'true' and site_settings.get('captcha_on_login', 'true') == 'true') %}
                     {% set provider = site_settings.get('captcha_provider', 'turnstile') if site_settings else 'turnstile' %}
@@ -37,12 +37,12 @@
                         <div class="g-recaptcha" data-sitekey="{{ site_key }}" data-size="invisible" style="margin-bottom: 1rem;"></div>
                     {% elif provider == 'simple_captcha' %}
                         <div class="form-group" style="margin-bottom: 1.25rem;">
-                            <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Security Check: {{ simple_captcha_question }} = ?</label>
-                            <input type="text" name="simple_captcha_answer" class="form-control" placeholder="Enter calculation answer" required>
+                            <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">নিরাপত্তা যাচাই: {{ simple_captcha_question }} = ?</label>
+                            <input type="text" name="simple_captcha_answer" class="form-control" placeholder="হিসাবের উত্তর লিখুন" required>
                         </div>
                     {% endif %}
                 {% endif %}
-                <button type="submit" class="btn" style="width:100%;">Send OTP</button>
+                <button type="submit" class="btn" style="width:100%;">ওটিপি পাঠান</button>
             </form>
         </div>
 
@@ -51,18 +51,18 @@
             <form action="{{ url_for('auth.login_password') }}" method="POST">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="form-group">
-                    <label>Email Address</label>
+                    <label>ইমেইল ঠিকানা</label>
                     <input type="text" name="identifier" class="form-control" placeholder="you@example.com" required>
                 </div>
                 <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="Password" required>
+                    <label>পাসওয়ার্ড</label>
+                    <input type="password" name="password" class="form-control" placeholder="পাসওয়ার্ড" required>
                 </div>
                 <label style="display:flex;align-items:center;gap:.5rem;color:var(--text-secondary);font-size:.85rem;margin-bottom:.5rem;">
-                    <input type="checkbox" name="remember" value="1"> Remember me for 30 days
+                    <input type="checkbox" name="remember" value="1"> ৩০ দিনের জন্য আমাকে মনে রাখুন
                 </label>
                 <div style="text-align:right;margin-bottom:1.5rem;">
-                    <a href="{{ url_for('auth.reset_request') }}" style="color:var(--accent-color);font-size:.85rem;">Forgot password?</a>
+                    <a href="{{ url_for('auth.reset_request') }}" style="color:var(--accent-color);font-size:.85rem;">পাসওয়ার্ড ভুলে গেছেন?</a>
                 </div>
                 {% if (not site_settings) or (site_settings.get('captcha_enabled', 'true') == 'true' and site_settings.get('captcha_on_login', 'true') == 'true') %}
                     {% set provider = site_settings.get('captcha_provider', 'turnstile') if site_settings else 'turnstile' %}
@@ -75,12 +75,12 @@
                         <div class="g-recaptcha" data-sitekey="{{ site_key }}" data-size="invisible" style="margin-bottom: 1rem;"></div>
                     {% elif provider == 'simple_captcha' %}
                         <div class="form-group" style="margin-bottom: 1.25rem;">
-                            <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Security Check: {{ simple_captcha_question }} = ?</label>
-                            <input type="text" name="simple_captcha_answer" class="form-control" placeholder="Enter calculation answer" required>
+                            <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">নিরাপত্তা যাচাই: {{ simple_captcha_question }} = ?</label>
+                            <input type="text" name="simple_captcha_answer" class="form-control" placeholder="হিসাবের উত্তর লিখুন" required>
                         </div>
                     {% endif %}
                 {% endif %}
-                <button type="submit" class="btn" style="width:100%;">Sign In</button>
+                <button type="submit" class="btn" style="width:100%;">লগইন করুন</button>
             </form>
         </div>
 
@@ -91,22 +91,22 @@
             <!-- Divider -->
             <div style="display:flex;align-items:center;text-align:center;margin:2rem 0;color:var(--text-3);font-size:0.85rem;">
                 <hr style="flex:1;border:none;border-top:1px solid var(--border);">
-                <span style="padding:0 10px;">or</span>
+                <span style="padding:0 10px;">অথবা</span>
                 <hr style="flex:1;border:none;border-top:1px solid var(--border);">
             </div>
 
             <!-- Social Login -->
             <div style="display:flex;flex-direction:column;gap:1rem;">
                 {% if show_google %}
-                <a href="{{ url_for('auth.google_login') }}" class="btn social-btn"><i class="fa-brands fa-google" style="color:#ea4335;"></i> Continue with Google</a>
+                <a href="{{ url_for('auth.google_login') }}" class="btn social-btn"><i class="fa-brands fa-google" style="color:#ea4335;"></i> Google দিয়ে চালিয়ে যান</a>
                 {% endif %}
                 {% if show_fb %}
-                <a href="{{ url_for('auth.facebook_login') }}" class="btn social-btn"><i class="fa-brands fa-facebook-f" style="color:#1877f2;"></i> Continue with Facebook</a>
+                <a href="{{ url_for('auth.facebook_login') }}" class="btn social-btn"><i class="fa-brands fa-facebook-f" style="color:#1877f2;"></i> Facebook দিয়ে চালিয়ে যান</a>
                 {% endif %}
             </div>
         {% endif %}
 
-        <p class="auth-switch" style="margin-top: 2rem;">Don't have an account? <a href="{{ url_for('auth.register') }}">Create one</a></p>
+        <p class="auth-switch" style="margin-top: 2rem;">অ্যাকাউন্ট নেই? <a href="{{ url_for('auth.register') }}">তৈরি করুন</a></p>
     </div>
 </div>
 {% endblock %}

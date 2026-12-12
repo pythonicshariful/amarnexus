@@ -2,9 +2,9 @@
 
 {# ── SEO computed values ──────────────────────────────────────────────────── #}
 {% set seo_title = product.meta_title or (product.name ~ ' | Amarnexus') %}
-{% set seo_description = product.meta_description or ('Shop ' ~ product.name ~ ' at Amarnexus — premium luxury fashion.')
+{% set seo_description = product.meta_description or (product.name ~ ' — amarnexus থেকে কিনুন। সারা বাংলাদেশে হোম ডেলিভারি, ক্যাশ অন ডেলিভারি সুবিধা।')
 %}
-{% set seo_keywords = product.meta_keywords or (product.name ~ ', Amarnexus, luxury fashion') %}
+{% set seo_keywords = product.meta_keywords or (product.name ~ ', amarnexus, অনলাইন শপ বাংলাদেশ') %}
 {% set canonical_url = request.url_root.rstrip('/') ~ '/product/' ~ product.id %}
 
 {% block title %}{{ seo_title }}{% endblock %}
@@ -25,7 +25,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
 <meta property="og:site_name" content="Amarnexus">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="bn_BD">
 <meta property="product:price:amount" content="{{ product.price | replace('৳','') | replace('$','') | trim }}">
 <meta property="product:price:currency" content="BDT">
 
@@ -98,14 +98,14 @@
             <div class="pdp-thumb active" data-slot="1" data-src="{{ hero.src(1200) }}" data-srcset="{{ hero.srcset }}"
                 data-blur="{{ hero.blur_data_uri }}">
                 <img src="{{ hero.src(300) }}" alt="{{ hero.alt_text }}" width="80" height="80" loading="lazy">
-                <span class="thumb-label">Hero</span>
+                <span class="thumb-label">মূল ছবি</span>
             </div>
             {% endif %}
             {% for img in product.gallery_images %}
             <div class="pdp-thumb" data-slot="{{ img.slot }}" data-src="{{ img.src(1200) }}"
                 data-srcset="{{ img.srcset }}" data-blur="{{ img.blur_data_uri }}">
                 <img src="{{ img.src(300) }}" alt="{{ img.alt_text }}" width="80" height="80" loading="lazy">
-                <span class="thumb-label">{{ slot_labels[img.slot][0] }}</span>
+                <span class="thumb-label">{{ {1:'মূল ছবি',2:'অন্য ভিউ',3:'কাছ থেকে',4:'ব্যবহারে',5:'আকার',6:'তথ্য',7:'বক্সে যা আছে',8:'গিফট বক্স'}.get(img.slot, 'ছবি') }}</span>
             </div>
             {% endfor %}
         </div>
@@ -129,7 +129,7 @@
                 product.compare_at_price }}</span>
             <span>৳{{ product.price }}</span>
             <span
-                style="background:var(--accent);color:#000;font-size:.75rem;padding:.2rem .6rem;border-radius:4px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;">Save
+                style="background:var(--accent);color:#000;font-size:.75rem;padding:.2rem .6rem;border-radius:4px;font-weight:700;letter-spacing:.05em;">সাশ্রয়
                 ৳{{ (p_compare - p_price)|round|int }}</span>
             {% else %}
             <span>৳{{ product.price }}</span>
@@ -141,21 +141,21 @@
 
         <!-- Availability / Stock Status -->
         <div style="margin:1.2rem 0; font-size:0.88rem; display:flex; align-items:center; gap:0.5rem;">
-            <span style="color:var(--text-2);">Availability:</span>
+            <span style="color:var(--text-2);">প্রাপ্যতা:</span>
             {% if product.stock > 0 %}
             <span class="stock-status in-stock"
                 style="color:#4cd137; font-weight:600; display:inline-flex; align-items:center; gap:4px;">
                 <i class="fa-solid fa-circle-check"></i>
                 {% if site_settings.get('show_exact_stock') == 'true' %}
-                In Stock ({{ product.stock }} available)
+                স্টকে আছে ({{ product.stock }}টি)
                 {% else %}
-                In Stock
+                স্টকে আছে
                 {% endif %}
             </span>
             {% else %}
             <span class="stock-status out-of-stock"
                 style="color:#e84118; font-weight:600; display:inline-flex; align-items:center; gap:4px;">
-                <i class="fa-solid fa-circle-xmark"></i> Out of Stock
+                <i class="fa-solid fa-circle-xmark"></i> স্টক শেষ
             </span>
             {% endif %}
         </div>
@@ -165,7 +165,7 @@
         <div class="pdp-swatches-wrap" style="margin:1.5rem 0;">
             <p
                 style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-2);margin-bottom:.6rem;">
-                Colour</p>
+                কালার</p>
             <div class="product-swatches" style="justify-content:flex-start;gap:.6rem;">
                 {% for color in unique_colors %}
                 <button class="swatch {% if loop.first %}active{% endif %}"
@@ -184,7 +184,7 @@
         <div class="pdp-sizes" style="margin-bottom:1.8rem;">
             <p
                 style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-2);margin-bottom:.6rem;">
-                Size</p>
+                সাইজ</p>
             <div class="size-grid">
                 {% for size in unique_sizes %}
                 <button class="size-btn {% if loop.first %}active{% endif %}" data-size="{{ size }}"
@@ -194,23 +194,31 @@
         </div>
         {% endif %}
 
-        <!-- Add to cart & Buy Now -->
-        <div style="display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+        <!-- Order buttons: guests get one direct-order button, logged-in users cart + buy -->
+        <div class="pdp-actions" style="display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;">
             {% if product.stock > 0 %}
+            {% if current_user.is_authenticated %}
             <button class="btn btn-fill add-to-cart-btn" style="flex:1;min-width:150px;font-size:.8rem;"
-                onclick="addToCart('{{ product.id }}','{{ product.name }}','{{ product.price }}','{{ product.image }}',this)">
-                <i class="fa-solid fa-bag-shopping"></i> Add to Cart
+                onclick="addToCart('{{ product.id }}','{{ product.name }}','{{ product.price }}','{{ product.image }}',this,currentVariant())">
+                <i class="fa-solid fa-bag-shopping"></i> কার্টে যোগ করুন
             </button>
             <button class="btn btn-accent buy-now-btn"
                 style="flex:1;min-width:150px;font-size:.8rem;background:var(--accent);color:#000;border:1px solid var(--accent);"
-                onclick="buyNow('{{ product.id }}','{{ product.name }}','{{ product.price }}','{{ product.image }}')">
-                <i class="fa-solid fa-bolt"></i> Buy Now
+                onclick="buyNow('{{ product.id }}','{{ product.name }}','{{ product.price }}','{{ product.image }}',currentVariant())">
+                <i class="fa-solid fa-bolt"></i> এখনই কিনুন
             </button>
+            {% else %}
+            <button class="btn btn-accent direct-order-btn"
+                style="flex:1;min-width:150px;font-size:.95rem;background:var(--accent);color:#000;border:1px solid var(--accent);"
+                onclick="directOrder('{{ product.id }}','{{ product.name }}','{{ product.price }}','{{ product.image }}',currentVariant())">
+                <i class="fa-solid fa-bolt"></i> সরাসরি অর্ডার করুন
+            </button>
+            {% endif %}
             {% else %}
             <button class="btn btn-fill"
                 style="flex:1;min-width:150px;font-size:.8rem;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border);cursor:not-allowed;"
                 disabled>
-                <i class="fa-solid fa-ban"></i> Out of Stock
+                <i class="fa-solid fa-ban"></i> স্টক শেষ
             </button>
             {% endif %}
             <button class="wishlist-btn" data-id="{{ product.id }}"
@@ -222,18 +230,16 @@
         <!-- Description -->
         <div class="pdp-desc"
             style="border-top:1px solid var(--border);padding-top:1.5rem;color:var(--text-2);font-size:.88rem;line-height:1.8;white-space:pre-line;">
-            {{ product.description or 'Crafted from premium materials, this piece combines contemporary design with
-            timeless elegance. Each detail is meticulously considered to ensure lasting quality and effortless style.'
+            {{ product.description or 'প্রিমিয়াম মানের উপকরণে তৈরি এই প্রোডাক্টটি দীর্ঘদিন ব্যবহারের জন্য উপযোগী। বিস্তারিত জানতে আমাদের মেসেজ করুন।'
             }}
         </div>
 
         <!-- Accordion -->
         <div class="pdp-accordion" style="margin-top:1.8rem;">
             {% for label, body in [
-            ('Fabric & Materials', 'Premium 100% imported fabric. Breathable, wrinkle-resistant, and hypoallergenic.'),
-            ('Size & Fit', 'True to size. Model is 6\'1" wearing size L. Measurements: Chest 42", Length 54".'),
-            ('Shipping & Returns', 'Free shipping on orders over ৳2000. Returns accepted within 7 days in original
-            condition.'),
+            ('উপকরণ ও যত্ন', 'প্রিমিয়াম মানের উপকরণে তৈরি, যত্নে ব্যবহারে দীর্ঘদিন ভালো থাকবে।'),
+            ('ডেলিভারি', 'সারা বাংলাদেশে হোম ডেলিভারি। ক্যাশ অন ডেলিভারি সুবিধা আছে।'),
+            ('রিটার্ন ও এক্সচেঞ্জ', 'ডেলিভারির ৭ দিনের মধ্যে এক্সচেঞ্জ করা যাবে (অব্যবহৃত ও ট্যাগসহ থাকতে হবে)।'),
             ] %}
             <div class="accordion-item">
                 <button class="accordion-btn">{{ label }}<i class="fa-solid fa-plus"></i></button>
@@ -253,8 +259,8 @@
 {% if related %}
 <section class="section" style="border-top:1px solid var(--border);">
     <div class="section-header reveal">
-        <span class="section-label">You May Also Like</span>
-        <h2>Related Items</h2>
+        <span class="section-label">আপনার পছন্দ হতে পারে</span>
+        <h2>সম্পর্কিত প্রোডাক্ট</h2>
     </div>
     <div class="products-grid reveal">
         {% for p in related %}
@@ -287,6 +293,15 @@
 
 {% block scripts %}
 <script>
+    // Selected colour/size as variant string for cart/order
+    window.currentVariant = function () {
+        const parts = [];
+        const sw = document.querySelector('.pdp-swatches-wrap .swatch.active');
+        if (sw && sw.dataset.color) parts.push('কালার: ' + sw.dataset.color);
+        const sz = document.querySelector('.size-btn.active');
+        if (sz) parts.push('সাইজ: ' + (sz.dataset.size || sz.textContent.trim()));
+        return parts.join(', ');
+    };
     document.addEventListener('DOMContentLoaded', () => {
         // ── Thumbnail switching ──────────────────────
         const thumbs = document.querySelectorAll('.pdp-thumb');

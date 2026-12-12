@@ -3,8 +3,8 @@
 {% block account_content %}
 <div class="dashboard-header" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
     <div>
-        <h1 class="dashboard-title">Order #{{ order.id }}</h1>
-        <p class="dashboard-subtitle">Placed on {{ order.created_at.strftime('%d %b, %Y %I:%M %p') }}</p>
+        <h1 class="dashboard-title">অর্ডার #{{ order.id }}</h1>
+        <p class="dashboard-subtitle">অর্ডার করা হয়েছে {{ order.created_at.strftime('%d %b, %Y %I:%M %p') }}</p>
     </div>
     <span class="badge badge-{{ order.status|lower }}" style="font-size: 0.9rem; padding: 0.4rem 1rem;">
         {{ order.status }}
@@ -15,7 +15,7 @@
     <!-- Left column: Order items -->
     <div class="profile-card">
         <div class="profile-card-header">
-            <h2 class="profile-card-title">Order Items</h2>
+            <h2 class="profile-card-title">অর্ডারের আইটেমসমূহ</h2>
         </div>
         <div class="order-detail-items">
             {% for item in order.items %}
@@ -26,11 +26,11 @@
                     <h4 class="order-item-name">{{ item.product.name }}</h4>
                     {% if item.variant %}
                     <p class="order-item-variant">
-                        {% if item.variant.color %}Color: {{ item.variant.color }}{% endif %}
-                        {% if item.variant.size %} | Size: {{ item.variant.size }}{% endif %}
+                        {% if item.variant.color %}রঙ: {{ item.variant.color }}{% endif %}
+                        {% if item.variant.size %} | সাইজ: {{ item.variant.size }}{% endif %}
                     </p>
                     {% endif %}
-                    <p class="order-item-qty">Qty: {{ item.quantity }} × {{ item.price_at_purchase }}</p>
+                    <p class="order-item-qty">পরিমাণ: {{ item.quantity }} × {{ item.price_at_purchase }}</p>
                 </div>
                 <div class="order-item-price">
                     {{ item.quantity * item.price_at_purchase }}
@@ -45,7 +45,7 @@
         <!-- Delivery info -->
         <div class="profile-card">
             <div class="profile-card-header">
-                <h2 class="profile-card-title">Delivery Info</h2>
+                <h2 class="profile-card-title">ডেলিভারির তথ্য</h2>
             </div>
             
             {% if order.delivery_address %}
@@ -56,13 +56,13 @@
                 
                 {% if order.delivery_address.delivery_instructions %}
                     <p style="margin-top: 0.8rem; padding: 0.5rem; background: var(--surface-2); border-radius: 4px; border-left: 3px solid var(--accent); font-style: italic; color: var(--text-2); font-size: 0.82rem;">
-                        <strong>Instructions:</strong> {{ order.delivery_address.delivery_instructions }}
+                        <strong>নির্দেশনা:</strong> {{ order.delivery_address.delivery_instructions }}
                     </p>
                 {% endif %}
 
                 {% if order.delivery_address.maps_link %}
                     <a href="{{ order.delivery_address.maps_link }}" target="_blank" class="btn" style="display: inline-flex; width: 100%; justify-content: center; margin-top: 1rem; border: 1px solid var(--border); font-size: 0.82rem; padding: 0.5rem;">
-                        <i class="fa-solid fa-map-location-dot" style="margin-right: 0.4rem;"></i> Google Maps Location
+                        <i class="fa-solid fa-map-location-dot" style="margin-right: 0.4rem;"></i> গুগল ম্যাপস লোকেশন
                     </a>
                 {% endif %}
             </div>
@@ -77,19 +77,19 @@
         {% if order.courier_name or order.tracking_number %}
         <div class="profile-card">
             <div class="profile-card-header">
-                <h2 class="profile-card-title">Shipment Tracking</h2>
+                <h2 class="profile-card-title">শিপমেন্ট ট্র্যাকিং</h2>
             </div>
             <div style="font-size: 0.92rem; line-height: 1.6; color: var(--text-2);">
                 {% if order.courier_name %}
-                    <p style="margin-bottom: 0.4rem;"><strong>Courier:</strong> {{ order.courier_name }}</p>
+                    <p style="margin-bottom: 0.4rem;"><strong>কুরিয়ার:</strong> {{ order.courier_name }}</p>
                 {% endif %}
                 {% if order.tracking_number %}
-                    <p style="margin-bottom: 0.4rem;"><strong>Tracking Number:</strong> {{ order.tracking_number }}</p>
+                    <p style="margin-bottom: 0.4rem;"><strong>ট্র্যাকিং নম্বর:</strong> {{ order.tracking_number }}</p>
                 {% endif %}
                 {% if order.courier_tracking %}
                     <p style="margin-top: 0.8rem;">
                         <a href="{{ order.courier_tracking }}" target="_blank" class="btn btn-fill" style="padding: 0.5rem 1rem; font-size: 0.8rem; display: inline-flex;">
-                            Track Shipment
+                            শিপমেন্ট ট্র্যাক করুন
                         </a>
                     </p>
                 {% endif %}
@@ -101,7 +101,7 @@
         {% if order.order_notes %}
         <div class="profile-card">
             <div class="profile-card-header">
-                <h2 class="profile-card-title">Order Notes</h2>
+                <h2 class="profile-card-title">অর্ডারের নোট</h2>
             </div>
             <p style="font-size: 0.9rem; color: var(--text-2); line-height: 1.5; font-style: italic;">
                 "{{ order.order_notes }}"
@@ -112,18 +112,18 @@
         <!-- Cost totals -->
         <div class="profile-card">
             <div class="profile-card-header">
-                <h2 class="profile-card-title">Order Summary</h2>
+                <h2 class="profile-card-title">অর্ডারের সারসংক্ষেপ</h2>
             </div>
             <div class="summary-row">
-                <span>Subtotal</span>
+                <span>সাবটোটাল</span>
                 <span>{{ order.total_amount }}</span>
             </div>
             <div class="summary-row" style="margin-top: 0.5rem;">
-                <span>Delivery Charge</span>
+                <span>ডেলিভারি চার্জ</span>
                 <span>৳0.00</span>
             </div>
             <div class="summary-row total">
-                <span>Total Amount</span>
+                <span>মোট পরিমাণ</span>
                 <span>{{ order.total_amount }}</span>
             </div>
         </div>

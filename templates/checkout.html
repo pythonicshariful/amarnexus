@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Checkout | amarnexus{% endblock %}
+{% block title %}অর্ডার সম্পন্ন করুন | amarnexus{% endblock %}
 
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
@@ -129,10 +129,10 @@
         <!-- Shipping Address Section -->
         <div class="profile-card" style="margin-bottom: 2rem;">
             <div class="checkout-section-title" style="display: flex; justify-content: space-between; align-items: center;">
-                <span>1. Shipping Address</span>
+                <span>১. ডেলিভারির ঠিকানা</span>
                 {% if current_user.is_authenticated %}
                 <button class="btn btn-fill" id="btn-add-address-checkout" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
-                    <i class="fa-solid fa-plus"></i> Add New
+                    <i class="fa-solid fa-plus"></i> নতুন ঠিকানা যোগ করুন
                 </button>
                 {% endif %}
             </div>
@@ -156,18 +156,18 @@
                     {% else %}
                         <div style="text-align: center; padding: 2rem; color: var(--text-2);" id="no-addresses-notice">
                             <i class="fa-solid fa-location-dot fa-2x" style="margin-bottom: 0.8rem; opacity: 0.5;"></i>
-                            <p>No shipping addresses found. Please add an address to proceed.</p>
+                            <p>কোনো ডেলিভারির ঠিকানা পাওয়া যায়নি। অর্ডার করতে একটি ঠিকানা যোগ করুন।</p>
                         </div>
                     {% endif %}
                 {% else %}
                     <!-- Guest Checkout Form -->
                     <div class="guest-checkout-form" style="display: flex; flex-direction: column; gap: 1.2rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1.5rem;">
                         <div class="form-group">
-                            <label class="form-label" for="guest-name" style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-2); margin-bottom: 0.4rem; display: block;">Full Name</label>
+                            <label class="form-label" for="guest-name" style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-2); margin-bottom: 0.4rem; display: block;">পুরো নাম</label>
                             <input type="text" id="guest-name" class="form-input" style="width:100%; padding:0.8rem; border:1px solid var(--border); border-radius:var(--r); background:var(--surface-2); color:var(--text);" placeholder="আপনার নাম লিখুন" required>
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="guest-phone" style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-2); margin-bottom: 0.4rem; display: block;">Phone Number</label>
+                            <label class="form-label" for="guest-phone" style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-2); margin-bottom: 0.4rem; display: block;">ফোন নম্বর</label>
                             <input type="tel" id="guest-phone" class="form-input" style="width:100%; padding:0.8rem; border:1px solid var(--border); border-radius:var(--r); background:var(--surface-2); color:var(--text);" placeholder="আপনার ফোন নম্বর লিখুন" required>
                         </div>
                         <div class="form-group">
@@ -191,7 +191,7 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="guest-street" style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-2); margin-bottom: 0.4rem; display: block;">Street Address</label>
+                            <label class="form-label" for="guest-street" style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-2); margin-bottom: 0.4rem; display: block;">বিস্তারিত ঠিকানা</label>
                             <textarea id="guest-street" class="form-input" rows="2" style="width:100%; padding:0.8rem; border:1px solid var(--border); border-radius:var(--r); background:var(--surface-2); color:var(--text); resize: vertical;" placeholder="বাড়ি নং, রাস্তা নং, এলাকা" required></textarea>
                         </div>
                     </div>
@@ -201,7 +201,7 @@
 
         <!-- Special Instructions Notes -->
         <div class="profile-card">
-            <div class="checkout-section-title">2. Order Notes</div>
+            <div class="checkout-section-title">২. অর্ডারের নোট</div>
             <textarea id="order-notes" class="form-input" rows="3" style="width: 100%; resize: vertical;" placeholder="ডেলিভারির জন্য কোনো বিশেষ নোট (ঐচ্ছিক)..."></textarea>
         </div>
     </div>
@@ -209,7 +209,7 @@
     <!-- Right Column: Order Summary & Checkout Action -->
     <div class="order-summary-sidebar">
         <div class="profile-card">
-            <div class="checkout-section-title">Order Summary</div>
+            <div class="checkout-section-title">অর্ডারের সারসংক্ষেপ</div>
             
             <div id="checkout-summary-items-list">
                 <!-- Injected via JS -->
@@ -217,21 +217,21 @@
 
             <div style="margin-top: 1.5rem;">
                 <div class="summary-row">
-                    <span>Subtotal</span>
+                    <span>সাবটোটাল</span>
                     <span id="summary-subtotal">৳0</span>
                 </div>
                 <div class="summary-row" style="margin-top: 0.5rem;">
-                    <span>Delivery Charge</span>
-                    <span style="color: var(--success);" id="summary-shipping">Free</span>
+                    <span>ডেলিভারি চার্জ</span>
+                    <span style="color: var(--success);" id="summary-shipping">ফ্রি</span>
                 </div>
                 <div class="summary-row total" style="margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1rem; font-size: 1.2rem; font-weight: 600;">
-                    <span>Total</span>
+                    <span>সর্বমোট</span>
                     <span id="summary-total">৳0</span>
                 </div>
             </div>
 
             <button class="btn btn-fill" id="btn-place-order" style="width: 100%; justify-content: center; margin-top: 1.5rem; padding: 1rem;">
-                Place Order (Cash on Delivery)
+                অর্ডার করুন (ক্যাশ অন ডেলিভারি)
             </button>
         </div>
     </div>
@@ -241,19 +241,19 @@
 <div class="modal-backdrop" id="address-modal">
     <div class="modal-box">
         <h3 class="checkout-section-title" style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
-            <span>Add Delivery Address</span>
+            <span>ডেলিভারির ঠিকানা যোগ করুন</span>
             <button type="button" id="btn-close-modal" style="background: none; border: none; font-size: 1.5rem; color: var(--text-2); cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
         </h3>
 
         <form id="checkout-address-form">
             <div class="form-grid">
                 <div class="form-group">
-                    <label class="form-label" for="recipient_name">Recipient Full Name *</label>
+                    <label class="form-label" for="recipient_name">প্রাপকের পুরো নাম *</label>
                     <input type="text" id="recipient_name" class="form-input" placeholder="আপনার নাম লিখুন" required>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="phone">Recipient Mobile Number *</label>
+                    <label class="form-label" for="phone">প্রাপকের মোবাইল নম্বর *</label>
                     <input type="tel" id="phone" class="form-input" placeholder="আপনার ফোন নম্বর লিখুন" required>
                 </div>
 
@@ -279,37 +279,37 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="union_ward">Union / Ward (Optional)</label>
+                    <label class="form-label" for="union_ward">ইউনিয়ন / ওয়ার্ড (ঐচ্ছিক)</label>
                     <input type="text" id="union_ward" class="form-input" placeholder="আপনার ইউনিয়ন বা ওয়ার্ড নম্বর লিখুন">
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="area">Area / Locality / Mohalla *</label>
+                    <label class="form-label" for="area">এলাকা / মহল্লা *</label>
                     <input type="text" id="area" class="form-input" placeholder="আপনার এলাকা লিখুন (যেমন: বনানী)" required>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="road">Road / Street Name (Optional)</label>
+                    <label class="form-label" for="road">রাস্তার নাম / নম্বর (ঐচ্ছিক)</label>
                     <input type="text" id="road" class="form-input" placeholder="রাস্তার নাম বা নম্বর লিখুন">
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="house_no">House / Holding No. (Optional)</label>
+                    <label class="form-label" for="house_no">বাড়ি / হোল্ডিং নম্বর (ঐচ্ছিক)</label>
                     <input type="text" id="house_no" class="form-input" placeholder="বাড়ির নম্বর লিখুন">
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="apartment">Flat / Apartment (Optional)</label>
+                    <label class="form-label" for="apartment">ফ্ল্যাট / অ্যাপার্টমেন্ট (ঐচ্ছিক)</label>
                     <input type="text" id="apartment" class="form-input" placeholder="ফ্ল্যাট বা অ্যাপার্টমেন্ট নম্বর লিখুন">
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="postal_code">Postal Code (Optional)</label>
+                    <label class="form-label" for="postal_code">পোস্টাল কোড (ঐচ্ছিক)</label>
                     <input type="text" id="postal_code" class="form-input" placeholder="পোস্টাল কোড লিখুন">
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="label">Address Label</label>
+                    <label class="form-label" for="label">ঠিকানার ধরন</label>
                     <select id="label" class="form-select">
                         {% for l in labels %}
                         <option value="{{ l }}">{{ l }}</option>
@@ -318,18 +318,18 @@
                 </div>
 
                 <div class="form-group full-width">
-                    <label class="form-label" for="maps_link">Google Maps URL (Optional)</label>
+                    <label class="form-label" for="maps_link">গুগল ম্যাপের লিঙ্ক (ঐচ্ছিক)</label>
                     <input type="url" id="maps_link" class="form-input" placeholder="গুগল ম্যাপের লিঙ্ক দিন">
                 </div>
 
                 <div class="form-group full-width" style="flex-direction: row; align-items: center; gap: 0.8rem; margin-top: 0.5rem;">
                     <input type="checkbox" id="is_default" value="true">
-                    <label for="is_default" style="font-size: 0.95rem; cursor: pointer;">Set as default delivery address</label>
+                    <label for="is_default" style="font-size: 0.95rem; cursor: pointer;">ডিফল্ট ডেলিভারির ঠিকানা হিসেবে রাখুন</label>
                 </div>
             </div>
 
             <div class="btn-group" style="margin-top: 1.5rem;">
-                <button type="submit" class="btn btn-fill" style="flex: 1; justify-content: center;">Save & Use Address</button>
+                <button type="submit" class="btn btn-fill" style="flex: 1; justify-content: center;">সংরক্ষণ করে ব্যবহার করুন</button>
             </div>
         </form>
     </div>
@@ -360,9 +360,9 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('checkout-main-view').innerHTML = `
                 <div class="profile-card" style="grid-column: 1 / -1; text-align: center; padding: 4rem 2rem;">
                     <i class="fa-solid fa-bag-shopping fa-3x" style="margin-bottom: 1.5rem; opacity: 0.5;"></i>
-                    <h3>Your Cart is Empty</h3>
-                    <p style="margin-bottom: 2rem; color: var(--text-2);">Add items to your cart before checking out.</p>
-                    <a href="{{ url_for('shop.index') }}" class="btn btn-fill" style="padding: 0.8rem 2.5rem; display: inline-flex;">Continue Shopping</a>
+                    <h3>আপনার কার্ট খালি</h3>
+                    <p style="margin-bottom: 2rem; color: var(--text-2);">অর্ডার করার আগে প্রোডাক্ট নির্বাচন করুন।</p>
+                    <a href="{{ url_for('shop.index') }}" class="btn btn-fill" style="padding: 0.8rem 2.5rem; display: inline-flex;">কেনাকাটা চালিয়ে যান</a>
                 </div>`;
             return;
         }
@@ -372,7 +372,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 <img src="${item.image.startsWith('/') ? item.image.replace(/\.jpg$/i, '.webp') : '/static/images/' + item.image.replace(/\.jpg$/i, '.webp')}" alt="${item.name}">
                 <div class="checkout-summary-item-info">
                     <div class="checkout-summary-item-name">${item.name}</div>
-                    <div style="font-size: 0.82rem; color: var(--text-2);">Qty: ${item.qty}</div>
+                    ${item.variant ? `<div style="font-size: 0.82rem; color: var(--text-2);">${item.variant}</div>` : ''}
+                    <div style="font-size: 0.82rem; color: var(--text-2);">পরিমাণ: ${item.qty}</div>
                 </div>
                 <div class="checkout-summary-item-price">${item.price}</div>
             </div>`).join('');
@@ -431,8 +432,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
         divisionSel.addEventListener('change', function() {
             const div = this.value;
-            resetSelect(districtSel, 'Select District');
-            resetSelect(upazilaSel, 'Select Upazila / Thana');
+            resetSelect(districtSel, 'জেলা নির্বাচন করুন');
+            resetSelect(upazilaSel, 'উপজেলা / থানা নির্বাচন করুন');
             if (!div) return;
             
             for (let dist in bdLocations[div]) {
@@ -447,7 +448,7 @@ document.addEventListener('DOMContentLoaded', function() {
         districtSel.addEventListener('change', function() {
             const div = divisionSel.value;
             const dist = this.value;
-            resetSelect(upazilaSel, 'Select Upazila / Thana');
+            resetSelect(upazilaSel, 'উপজেলা / থানা নির্বাচন করুন');
             if (!dist) return;
             
             bdLocations[div][dist].forEach(upz => {
@@ -509,8 +510,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     
                     // Clear form
                     addressForm.reset();
-                    resetSelect(districtSel, 'Select District');
-                    resetSelect(upazilaSel, 'Select Upazila / Thana');
+                    resetSelect(districtSel, 'জেলা নির্বাচন করুন');
+                    resetSelect(upazilaSel, 'উপজেলা / থানা নির্বাচন করুন');
 
                     // Remove "no address" notice if visible
                     const notice = document.getElementById('no-addresses-notice');
@@ -535,14 +536,14 @@ document.addEventListener('DOMContentLoaded', function() {
                         </div>`;
                     
                     addressContainer.appendChild(newCard);
-                    showToast('Address added and selected!', 'success');
+                    showToast('ঠিকানা যোগ ও নির্বাচন করা হয়েছে!', 'success');
                 } else {
-                    alert(data.error || 'Failed to save address.');
+                    alert(data.error || 'ঠিকানা সংরক্ষণ করা যায়নি।');
                 }
             })
             .catch(err => {
                 console.error(err);
-                alert('An error occurred while saving the address.');
+                alert('ঠিকানা সংরক্ষণ করতে সমস্যা হয়েছে।');
             });
         });
     }
@@ -561,7 +562,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Logged in flow
             const checkedRadio = document.querySelector('input[name="selected_address"]:checked');
             if (!checkedRadio) {
-                alert('Please select or add a shipping address.');
+                alert('অনুগ্রহ করে ডেলিভারির ঠিকানা নির্বাচন করুন বা নতুন যোগ করুন।');
                 return;
             }
             payload.address_id = parseInt(checkedRadio.value);
@@ -575,13 +576,13 @@ document.addEventListener('DOMContentLoaded', function() {
             const guestStreet = document.getElementById('guest-street').value.trim();
 
             if (!guestName || !guestPhone || !guestDivision || !guestDistrict || !guestUpazila || !guestStreet) {
-                alert('Please fill all required recipient name, phone, and address details.');
+                alert('অনুগ্রহ করে নাম, ফোন ও ঠিকানার সব আবশ্যিক তথ্য পূরণ করুন।');
                 return;
             }
 
             // Normalise phone number client-side for validation
             if (!/^\+?(88)?01[3-9]\d{8}$/.test(guestPhone)) {
-                alert('Please enter a valid Bangladeshi mobile number (e.g. 017XXXXXXXX).');
+                alert('সঠিক বাংলাদেশি মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)।');
                 return;
             }
 
@@ -591,7 +592,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         btnPlace.disabled = true;
-        btnPlace.textContent = 'Processing Order...';
+        btnPlace.textContent = 'অর্ডার প্রসেস হচ্ছে...';
 
         fetch('{{ url_for("shop.checkout") }}', {
             method: 'POST',
@@ -610,15 +611,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 window.location.href = data.redirect_url;
             } else {
                 btnPlace.disabled = false;
-                btnPlace.textContent = 'Place Order (Cash on Delivery)';
-                alert(data.error || 'Order placement failed.');
+                btnPlace.textContent = 'অর্ডার করুন (ক্যাশ অন ডেলিভারি)';
+                alert(data.error || 'অর্ডার করা যায়নি। আবার চেষ্টা করুন।');
             }
         })
         .catch(err => {
             btnPlace.disabled = false;
-            btnPlace.textContent = 'Place Order (Cash on Delivery)';
+            btnPlace.textContent = 'অর্ডার করুন (ক্যাশ অন ডেলিভারি)';
             console.error(err);
-            alert('An error occurred while placing the order.');
+            alert('অর্ডার করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
         });
     });
 });
