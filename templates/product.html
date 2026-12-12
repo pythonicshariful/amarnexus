@@ -21,9 +21,16 @@
 <meta property="og:title" content="{{ seo_title }}">
 <meta property="og:description" content="{{ seo_description }}">
 <meta property="og:url" content="{{ canonical_url }}">
+{% if product.id == 13 %}
+<meta property="og:image" content="{{ request.url_root.rstrip('/') }}/static/images/og-wallet.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{% else %}
 <meta property="og:image" content="{{ og_image }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
+{% endif %}
 <meta property="og:site_name" content="Amarnexus">
 <meta property="og:locale" content="bn_BD">
 <meta property="product:price:amount" content="{{ product.price | replace('৳','') | replace('$','') | trim }}">
@@ -33,7 +40,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ seo_title }}">
 <meta name="twitter:description" content="{{ seo_description }}">
-<meta name="twitter:image" content="{{ og_image }}">
+{% if product.id == 13 %}<meta name="twitter:image" content="{{ request.url_root.rstrip('/') }}/static/images/og-wallet.jpg">{% else %}<meta name="twitter:image" content="{{ og_image }}">{% endif %}
 
 {# ── JSON-LD Structured Data (Google Rich Results: product price, availability) ── #}
 <script type="application/ld+json">{{ product_jsonld | safe }}</script>
