@@ -232,7 +232,7 @@
         {% for category in categories %}
         <div class="bento-item" onclick="window.location.href='{{ url_for('shop.category', cat_id=category.id) }}'"
             style="overflow: hidden;">
-            <img src="{{ url_for('static', filename='images/' + category.image) }}" alt="{{ category.name }}"
+            <img src="{{ url_for('static', filename='images/' + (category.image or 'accessories_category.webp')) }}" alt="{{ category.name }}"
                 class="parallax-img">
             <div class="bento-overlay"></div>
             <div class="bento-info">

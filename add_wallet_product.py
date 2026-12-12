@@ -124,6 +124,7 @@ def main():
                       f"alt={fields['alt_text']!r}")
 
             product.image = f"products/{product.id}/p{product.id}_slot1_600.webp"
+            category.image = product.image  # homepage category card needs an image
             product.slug = f"{SLUG_BASE}-{product.id}"
             product.meta_title = META_TITLE
             product.meta_description = META_DESCRIPTION
