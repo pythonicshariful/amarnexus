@@ -160,3 +160,18 @@ table { max-width: 100%; }
   .cart-drawer { max-width: 100%; }
   .qv-image { height: 200px; }
 }
+
+/* ═══ Mobile product images: bigger & clearer ═════ */
+@media (max-width: 900px) {
+  .pdp-gallery { margin: 0 -4%; }              /* big image full-bleed */
+  .pdp-main-img-wrap .img-box { border-radius: 0; }
+  .pdp-thumbs { padding: .7rem 4% .2rem; gap: .6rem; }
+  .pdp-thumb { width: 78px; flex: 0 0 auto; border-width: 2px; border-radius: 10px; }
+  .pdp-thumb .thumb-label { font-size: .68rem; padding: .25rem 0; }
+  .pdp-dots { margin-top: .6rem; gap: .5rem; }
+  .pdp-dot { width: 9px; height: 9px; }
+}
+@media (max-width: 640px) {
+  .pdp-thumb { width: 72px; }
+  .product-image img, .flash-card img { image-rendering: auto; }
+}

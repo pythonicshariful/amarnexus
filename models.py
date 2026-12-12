@@ -166,8 +166,8 @@ class Product(db.Model):
 
     @property
     def gallery_images(self):
-        """Returns slots 2-7."""
-        return [img for img in self.images if img.slot > 1]
+        """Returns slots 2+ in slot order."""
+        return sorted((img for img in self.images if img.slot > 1), key=lambda i: i.slot)
 
 
 IMAGE_SLOT_LABELS = {
