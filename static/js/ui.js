@@ -407,7 +407,7 @@ function initInfiniteScroll() {
                                 </button>` : `
                                 <button class="add-to-cart-btn direct-order-btn" onclick="event.preventDefault();directOrder('${p.id}','${p.name}','${p.price}','${p.image}')">
                                     <i class="fa-solid fa-bolt"></i>
-                                    সরাসরি অর্ডার করুন
+                                    অর্ডার করতে ক্লিক করুন
                                 </button>`)
                             : `
                                 <button class="out-of-stock-btn" disabled>
