@@ -52,14 +52,14 @@ DESCRIPTION = """ম্যাগনেট লকসহ অরিজিনাল 
 
 # (source filename, image_type, alt colour label) — owner's exact order
 IMAGES = [
-    ("06-black-front-studio.jpg", "hero", "ব্ল্যাক"),
-    ("03-brown-open-studio.jpg", "alternate", "ডার্ক মেরুন"),
-    ("07-black-open-studio.jpg", "detail", "ব্ল্যাক"),
-    ("08-green-hand-studio.jpg", "lifestyle", "অলিভ গ্রিন"),
-    ("05-brown-zip-studio.jpg", "detail", "ডার্ক মেরুন"),
-    ("04-brown-folded-studio.jpg", "detail", "ডার্ক মেরুন"),
-    ("02-brown-front-original.jpg", "alternate", "ডার্ক মেরুন"),
-    ("01-box-original.jpg", "box", "গিফট বক্স"),
+    ("06-black-front-studio.webp", "hero", "ব্ল্যাক"),
+    ("03-brown-open-studio.webp", "alternate", "ডার্ক মেরুন"),
+    ("07-black-open-studio.webp", "detail", "ব্ল্যাক"),
+    ("08-green-hand-studio.webp", "lifestyle", "অলিভ গ্রিন"),
+    ("05-brown-zip-studio.webp", "detail", "ডার্ক মেরুন"),
+    ("04-brown-folded-studio.webp", "detail", "ডার্ক মেরুন"),
+    ("02-brown-front-original.webp", "alternate", "ডার্ক মেরুন"),
+    ("01-box-original.webp", "box", "গিফট বক্স"),
 ]
 
 # (colour name, image slot it switches to) — owner's exact order
