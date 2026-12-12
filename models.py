@@ -178,6 +178,7 @@ IMAGE_SLOT_LABELS = {
     5: ('Scale',       'Product next to hand / smartphone'),
     6: ('Infographic', 'Text overlays with specs & benefits'),
     7: ('In the Box',  'Everything the customer receives'),
+    8: ('Gift Box',    'Premium gift box packaging'),
 }
 
 

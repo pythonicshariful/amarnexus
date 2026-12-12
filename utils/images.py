@@ -20,7 +20,7 @@ BLUR_SIZE = (20, 20)
 
 SLOT_TYPES = {
     1: 'hero', 2: 'alternate', 3: 'detail',
-    4: 'lifestyle', 5: 'scale', 6: 'infographic', 7: 'box',
+    4: 'lifestyle', 5: 'scale', 6: 'infographic', 7: 'box', 8: 'box',
 }
 
 
@@ -77,7 +77,7 @@ def process_product_image(file_storage, product_id: int, slot: int,
     """
     SLOT_TYPES = {
         1: 'hero', 2: 'alternate', 3: 'detail', 4: 'detail',
-        5: 'lifestyle', 6: 'scale', 7: 'box'
+        5: 'lifestyle', 6: 'scale', 7: 'box', 8: 'box'
     }
     image_type = SLOT_TYPES.get(slot, 'hero')
     base_name = f'p{product_id}_slot{slot}'
