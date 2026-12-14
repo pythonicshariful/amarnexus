@@ -272,12 +272,13 @@ def seed_db():
                 totp_secret=secret,
                 is_2fa_enabled=False,
             )
+            admin_rec.set_password('12345678')  # initial only; change after first login
             db.session.add(admin_rec)
-        admin_rec.role = 'super_admin'
-        admin_rec.is_locked = False
-        admin_rec.set_password('12345678')
-        db.session.commit()
-        print(f"[Seed] Super admin ready: {adm['email']} / Password: 12345678")
+            db.session.commit()
+            print(f"[Seed] Super admin created: {adm['email']} (default password, change it)")
+        elif admin_rec.role != 'super_admin':
+            admin_rec.role = 'super_admin'
+            db.session.commit()
 
 
 app = create_app()
