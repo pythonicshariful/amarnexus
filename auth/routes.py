@@ -159,6 +159,11 @@ def register_set_password():
         user.is_verified = True
         db.session.add(user)
         db.session.commit()
+        try:
+            from telegram_notify import notify_telegram
+            notify_telegram(f"👤 নতুন ইউজার রেজিস্ট্রেশন: {email}")
+        except Exception:
+            pass
         login_user(user, remember=True)
         log_user_login(user)
         session.pop('reg_email', None)

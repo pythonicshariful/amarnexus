@@ -220,6 +220,13 @@ def contact():
         # but our schema has name, email, subject, message, status. Let's keep it clean:
         db.session.add(msg)
         db.session.commit()
+        try:
+            from telegram_notify import notify_telegram
+            notify_telegram(f"✉️ নতুন মেসেজ (Contact)\nনাম: {name}\nইমেইল: {email}"
+                            + (f"\nফোন: {phone}" if phone else "")
+                            + f"\nবিষয়: {subject}\n\n{message}")
+        except Exception:
+            pass
         return jsonify({'ok': True})
     return render_template('contact.html')
 
@@ -244,6 +251,11 @@ def subscribe_newsletter():
         sub = NewsletterSubscriber(email=email)
         db.session.add(sub)
         db.session.commit()
+        try:
+            from telegram_notify import notify_telegram
+            notify_telegram(f"📩 নতুন নিউজলেটার সাবস্ক্রাইবার: {email}")
+        except Exception:
+            pass
         return jsonify({'ok': True})
     except Exception:
         db.session.rollback()
@@ -421,6 +433,19 @@ def checkout():
             
         order.total_amount = total
         db.session.commit()
+
+        try:
+            from telegram_notify import notify_telegram
+            lines = [f"🛒 নতুন অর্ডার #{order.id}", f"মোট: ৳{total:.0f}", ""]
+            for it in cart_items:
+                lines.append(f"• {it.get('name','')} x{it.get('qty',1)}"
+                             + (f" ({it['variant']})" if it.get('variant') else ""))
+            lines += ["", shipping_address]
+            if order_notes:
+                lines += ["", f"নোট: {order_notes}"]
+            notify_telegram("\n".join(lines))
+        except Exception:
+            pass
         
         if current_user.is_authenticated:
             final_redirect = url_for('user.order_detail', order_id=order.id)
